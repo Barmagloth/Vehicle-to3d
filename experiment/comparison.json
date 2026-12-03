@@ -1,0 +1,144 @@
+{
+  "image_size": [
+    1536,
+    768
+  ],
+  "regions_xyxy": {
+    "whole": [
+      0,
+      0,
+      1536,
+      635
+    ],
+    "lower_cab": [
+      1020,
+      400,
+      1466,
+      640
+    ],
+    "overhang": [
+      1260,
+      474,
+      1462,
+      639
+    ]
+  },
+  "versions": {
+    "before": {
+      "external_iou": 0.9173,
+      "external_roi": [
+        54,
+        40,
+        1536,
+        634
+      ],
+      "regions": {
+        "whole": {
+          "iou": 0.8959714783354129,
+          "boundary_mean_px": 35.265245032239875,
+          "boundary_p95_px": 147.72094746935585
+        },
+        "lower_cab": {
+          "iou": 0.8136576239476145,
+          "boundary_mean_px": 55.69715287965825,
+          "boundary_p95_px": 188.15644921038447
+        },
+        "overhang": {
+          "iou": 0.658016203479552,
+          "boundary_mean_px": 23.742448917329074,
+          "boundary_p95_px": 78.39242800449878
+        }
+      },
+      "edges": {
+        "arch": {
+          "n": 61,
+          "coverage": 1.0,
+          "mean_px": 6.39344262295082,
+          "holdout_px": 5.666666666666667
+        },
+        "step": {
+          "n": 26,
+          "coverage": 0.9615384615384616,
+          "mean_px": 2.1538461538461537,
+          "holdout_px": 1.2
+        },
+        "scoop": {
+          "n": 36,
+          "coverage": 1.0,
+          "mean_px": 1.4444444444444444,
+          "holdout_px": 1.2857142857142858
+        },
+        "bumper_tip": {
+          "n": 8,
+          "coverage": 1.0,
+          "mean_px": 1.125,
+          "holdout_px": 1.0
+        }
+      }
+    },
+    "after": {
+      "external_iou": 0.9655,
+      "external_roi": [
+        54,
+        40,
+        1536,
+        634
+      ],
+      "regions": {
+        "whole": {
+          "iou": 0.960301371897922,
+          "boundary_mean_px": 13.680318419768911,
+          "boundary_p95_px": 77.13298915210592
+        },
+        "lower_cab": {
+          "iou": 0.9590606653620353,
+          "boundary_mean_px": 10.116086158809772,
+          "boundary_p95_px": 46.54263570039802
+        },
+        "overhang": {
+          "iou": 0.9413329111920216,
+          "boundary_mean_px": 5.503754529282112,
+          "boundary_p95_px": 22.02271554554524
+        }
+      },
+      "edges": {
+        "arch": {
+          "n": 61,
+          "coverage": 1.0,
+          "mean_px": 1.9344262295081966,
+          "holdout_px": 1.6666666666666667
+        },
+        "sill": {
+          "n": 19,
+          "coverage": 1.0,
+          "mean_px": 0.3684210526315789,
+          "holdout_px": 0.0
+        },
+        "step": {
+          "n": 26,
+          "coverage": 1.0,
+          "mean_px": 0.5384615384615384,
+          "holdout_px": 0.8
+        },
+        "scoop": {
+          "n": 36,
+          "coverage": 0.9722222222222222,
+          "mean_px": 0.7777777777777778,
+          "holdout_px": 0.42857142857142855
+        },
+        "bumper_tip": {
+          "n": 8,
+          "coverage": 1.0,
+          "mean_px": 0.25,
+          "holdout_px": 0.5
+        },
+        "outer_tip": {
+          "n": 16,
+          "coverage": 1.0,
+          "mean_px": 1.5,
+          "holdout_px": 1.0
+        }
+      }
+    }
+  }
+}

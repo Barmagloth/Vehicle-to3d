@@ -1,0 +1,38 @@
+{
+  "silhouette_iou": 0.9652,
+  "comparison_region_xyxy": [
+    54,
+    40,
+    1536,
+    635
+  ],
+  "mask_method": "flat background estimated from corners, RGB threshold 8; ignores enclosed holes",
+  "diameter_unit_px": 294.0,
+  "ground_y_px": 664.5,
+  "note": "Source-view fit only. Hubs and diameter are input anchors. Flat-background scoring may fail on scenery.",
+  "width_scale": 1,
+  "hub_reprojection": {
+    "rear_axle": {
+      "observed_px": [
+        287.0,
+        519.0
+      ],
+      "projected_cap_center_px": [
+        286.9999694824219,
+        517.5003662109375
+      ],
+      "reprojection_error_px": 1.4996337893730167
+    },
+    "front_axle": {
+      "observed_px": [
+        1154.0,
+        554.0
+      ],
+      "projected_cap_center_px": [
+        1154.0000610351562,
+        551.7628555297852
+      ],
+      "reprojection_error_px": 2.237144471047443
+    }
+  }
+}

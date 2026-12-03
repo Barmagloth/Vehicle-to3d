@@ -1,0 +1,400 @@
+{
+  "regions_xyxy": {
+    "whole": [
+      0,
+      0,
+      1536,
+      635
+    ],
+    "lower_cab": [
+      1020,
+      400,
+      1466,
+      640
+    ],
+    "overhang": [
+      1260,
+      474,
+      1462,
+      639
+    ]
+  },
+  "initial": {
+    "loss": 0.08321342259527931,
+    "regions": {
+      "whole": {
+        "iou": 0.9598988367311075,
+        "boundary_mean_px": 13.595778235675537,
+        "boundary_p95_px": 76.79713201143517
+      },
+      "lower_cab": {
+        "iou": 0.9544876186747577,
+        "boundary_mean_px": 10.858291438427775,
+        "boundary_p95_px": 46.88357941677901
+      },
+      "overhang": {
+        "iou": 0.926540960228173,
+        "boundary_mean_px": 6.456577644770737,
+        "boundary_p95_px": 21.724636832489153
+      }
+    },
+    "edges": {
+      "arch": {
+        "n": 61,
+        "coverage": 1.0,
+        "mean_px": 6.311475409836065,
+        "holdout_px": 5.583333333333333
+      },
+      "sill": {
+        "n": 19,
+        "coverage": 1.0,
+        "mean_px": 2.210526315789474,
+        "holdout_px": 2.25
+      },
+      "step": {
+        "n": 26,
+        "coverage": 1.0,
+        "mean_px": 2.9615384615384617,
+        "holdout_px": 2.6
+      },
+      "scoop": {
+        "n": 36,
+        "coverage": 0.9722222222222222,
+        "mean_px": 2.3333333333333335,
+        "holdout_px": 1.8571428571428572
+      },
+      "bumper_tip": {
+        "n": 8,
+        "coverage": 0.625,
+        "mean_px": 12.625,
+        "holdout_px": 12.5
+      },
+      "outer_tip": {
+        "n": 16,
+        "coverage": 1.0,
+        "mean_px": 1.6875,
+        "holdout_px": 1.0
+      }
+    }
+  },
+  "final": {
+    "loss": 0.06414487667520424,
+    "regions": {
+      "whole": {
+        "iou": 0.960301371897922,
+        "boundary_mean_px": 13.680318419768911,
+        "boundary_p95_px": 77.13298915210592
+      },
+      "lower_cab": {
+        "iou": 0.9590606653620353,
+        "boundary_mean_px": 10.116086158809772,
+        "boundary_p95_px": 46.54263570039802
+      },
+      "overhang": {
+        "iou": 0.9413329111920216,
+        "boundary_mean_px": 5.503754529282112,
+        "boundary_p95_px": 22.02271554554524
+      }
+    },
+    "edges": {
+      "arch": {
+        "n": 61,
+        "coverage": 1.0,
+        "mean_px": 1.9344262295081966,
+        "holdout_px": 1.6666666666666667
+      },
+      "sill": {
+        "n": 19,
+        "coverage": 1.0,
+        "mean_px": 0.3684210526315789,
+        "holdout_px": 0.0
+      },
+      "step": {
+        "n": 26,
+        "coverage": 1.0,
+        "mean_px": 0.5384615384615384,
+        "holdout_px": 0.8
+      },
+      "scoop": {
+        "n": 36,
+        "coverage": 0.9722222222222222,
+        "mean_px": 0.7777777777777778,
+        "holdout_px": 0.42857142857142855
+      },
+      "bumper_tip": {
+        "n": 8,
+        "coverage": 1.0,
+        "mean_px": 0.25,
+        "holdout_px": 0.5
+      },
+      "outer_tip": {
+        "n": 16,
+        "coverage": 1.0,
+        "mean_px": 1.5,
+        "holdout_px": 1.0
+      }
+    }
+  },
+  "iterations": [
+    {
+      "pass": 1,
+      "accepted": "profiles",
+      "result": {
+        "loss": 0.06826034796893506,
+        "regions": {
+          "whole": {
+            "iou": 0.9601590522082534,
+            "boundary_mean_px": 13.703859954759348,
+            "boundary_p95_px": 77.13784965998946
+          },
+          "lower_cab": {
+            "iou": 0.957411628885345,
+            "boundary_mean_px": 10.339553973274821,
+            "boundary_p95_px": 46.563631592070884
+          },
+          "overhang": {
+            "iou": 0.9360362071148247,
+            "boundary_mean_px": 5.8176391736224655,
+            "boundary_p95_px": 22.0
+          }
+        },
+        "edges": {
+          "arch": {
+            "n": 61,
+            "coverage": 1.0,
+            "mean_px": 3.0,
+            "holdout_px": 2.5833333333333335
+          },
+          "sill": {
+            "n": 19,
+            "coverage": 1.0,
+            "mean_px": 0.631578947368421,
+            "holdout_px": 0.5
+          },
+          "step": {
+            "n": 26,
+            "coverage": 1.0,
+            "mean_px": 1.0769230769230769,
+            "holdout_px": 1.0
+          },
+          "scoop": {
+            "n": 36,
+            "coverage": 0.9722222222222222,
+            "mean_px": 0.6666666666666666,
+            "holdout_px": 0.14285714285714285
+          },
+          "bumper_tip": {
+            "n": 8,
+            "coverage": 1.0,
+            "mean_px": 1.25,
+            "holdout_px": 1.0
+          },
+          "outer_tip": {
+            "n": 16,
+            "coverage": 1.0,
+            "mean_px": 1.6875,
+            "holdout_px": 1.0
+          }
+        }
+      },
+      "trials": [
+        {
+          "change": "profiles",
+          "loss": 0.06826034796893506,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera -1",
+          "loss": 0.06789297047505044,
+          "regional_guard": false
+        },
+        {
+          "change": "profiles & camera 1",
+          "loss": 0.06937984063740324,
+          "regional_guard": true
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "accepted": "profiles",
+      "result": {
+        "loss": 0.06457472499331231,
+        "regions": {
+          "whole": {
+            "iou": 0.9602572347266881,
+            "boundary_mean_px": 13.681488515298472,
+            "boundary_p95_px": 77.11354712057191
+          },
+          "lower_cab": {
+            "iou": 0.9589398919934257,
+            "boundary_mean_px": 10.114842651562029,
+            "boundary_p95_px": 46.4586521337065
+          },
+          "overhang": {
+            "iou": 0.9409512357203886,
+            "boundary_mean_px": 5.527298223986297,
+            "boundary_p95_px": 22.26619456577971
+          }
+        },
+        "edges": {
+          "arch": {
+            "n": 61,
+            "coverage": 1.0,
+            "mean_px": 2.2459016393442623,
+            "holdout_px": 2.0
+          },
+          "sill": {
+            "n": 19,
+            "coverage": 1.0,
+            "mean_px": 0.21052631578947367,
+            "holdout_px": 0.0
+          },
+          "step": {
+            "n": 26,
+            "coverage": 1.0,
+            "mean_px": 0.6923076923076923,
+            "holdout_px": 1.0
+          },
+          "scoop": {
+            "n": 36,
+            "coverage": 0.9722222222222222,
+            "mean_px": 0.8611111111111112,
+            "holdout_px": 0.5714285714285714
+          },
+          "bumper_tip": {
+            "n": 8,
+            "coverage": 1.0,
+            "mean_px": 0.25,
+            "holdout_px": 0.0
+          },
+          "outer_tip": {
+            "n": 16,
+            "coverage": 1.0,
+            "mean_px": 1.5,
+            "holdout_px": 1.0
+          }
+        }
+      },
+      "trials": [
+        {
+          "change": "profiles",
+          "loss": 0.06457472499331231,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera -1",
+          "loss": 0.06354846153887792,
+          "regional_guard": false
+        },
+        {
+          "change": "profiles & camera 1",
+          "loss": 0.06519447136928308,
+          "regional_guard": true
+        }
+      ]
+    },
+    {
+      "pass": 3,
+      "accepted": "profiles",
+      "result": {
+        "loss": 0.06414487667520424,
+        "regions": {
+          "whole": {
+            "iou": 0.960301371897922,
+            "boundary_mean_px": 13.680318419768911,
+            "boundary_p95_px": 77.13298915210592
+          },
+          "lower_cab": {
+            "iou": 0.9590606653620353,
+            "boundary_mean_px": 10.116086158809772,
+            "boundary_p95_px": 46.54263570039802
+          },
+          "overhang": {
+            "iou": 0.9413329111920216,
+            "boundary_mean_px": 5.503754529282112,
+            "boundary_p95_px": 22.02271554554524
+          }
+        },
+        "edges": {
+          "arch": {
+            "n": 61,
+            "coverage": 1.0,
+            "mean_px": 1.9344262295081966,
+            "holdout_px": 1.6666666666666667
+          },
+          "sill": {
+            "n": 19,
+            "coverage": 1.0,
+            "mean_px": 0.3684210526315789,
+            "holdout_px": 0.0
+          },
+          "step": {
+            "n": 26,
+            "coverage": 1.0,
+            "mean_px": 0.5384615384615384,
+            "holdout_px": 0.8
+          },
+          "scoop": {
+            "n": 36,
+            "coverage": 0.9722222222222222,
+            "mean_px": 0.7777777777777778,
+            "holdout_px": 0.42857142857142855
+          },
+          "bumper_tip": {
+            "n": 8,
+            "coverage": 1.0,
+            "mean_px": 0.25,
+            "holdout_px": 0.5
+          },
+          "outer_tip": {
+            "n": 16,
+            "coverage": 1.0,
+            "mean_px": 1.5,
+            "holdout_px": 1.0
+          }
+        }
+      },
+      "trials": [
+        {
+          "change": "profiles",
+          "loss": 0.06414487667520424,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera -1",
+          "loss": 0.06436962108757902,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera 1",
+          "loss": 0.06447293680649765,
+          "regional_guard": true
+        }
+      ]
+    },
+    {
+      "pass": 4,
+      "accepted": null,
+      "trials": [
+        {
+          "change": "profiles",
+          "loss": 0.06425568312342844,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera -1",
+          "loss": 0.06443130360415164,
+          "regional_guard": true
+        },
+        {
+          "change": "profiles & camera 1",
+          "loss": 0.06470494756314564,
+          "regional_guard": true
+        }
+      ]
+    }
+  ],
+  "edge_reference": "fixed high-contrast ridge inside initial search strips; every fifth sample is held out",
+  "mask_reference": "source alpha or corner-background estimate; interior openings preserved"
+}

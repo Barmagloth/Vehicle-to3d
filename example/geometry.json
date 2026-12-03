@@ -1,0 +1,101 @@
+{
+  "geometry_d": {
+    "length": 4.463227525353432,
+    "width": 1.9784495830535889,
+    "height": 2.0130779054015875,
+    "wheelbase": 2.948709726333618,
+    "tracks": {
+      "rear_axle": 1.478649616241455,
+      "front_axle": 1.478649616241455
+    }
+  },
+  "width_over_base": 0.6709543382262871,
+  "layout": {
+    "family": "cabover_competition",
+    "base_d": 2.9489795918367347,
+    "body_scale": 1.7385254319579464,
+    "wheel_depths": {
+      "rear_axle": [
+        -0.9843247880355583,
+        -0.49432478803555835
+      ],
+      "front_axle": [
+        -0.8893247880355584,
+        -0.5893247880355583
+      ]
+    },
+    "camera": {
+      "principal_px": [
+        1150,
+        558
+      ],
+      "distance_d": 7.5,
+      "plane_y": -0.6805247880355583
+    },
+    "style": {
+      "crease_deg": 47.79270236571328,
+      "accent_deg": 4.432668468689861,
+      "slat_pitch_d": 0.02250130821559393,
+      "source_roles": {
+        "nose": "cab_nose",
+        "bumper": "bumper",
+        "blade": "splitter",
+        "glass": "windscreen",
+        "accent": "door_stripe",
+        "crease": "door_swage",
+        "vent": "nose_vent"
+      }
+    },
+    "track_d": 1.4786495760711167,
+    "track_base_ratio": 0.5014105828891676,
+    "wheel_envelope_d": 1.9784495760711167,
+    "wheel_envelope_base_ratio": 0.670892935830344,
+    "targets": [
+      {
+        "label": "rally track / base",
+        "ratio": 0.5070588235294118,
+        "design_tolerance": 0.05
+      },
+      {
+        "label": "rally width / base minus tyre",
+        "ratio": 0.46671586894145234,
+        "design_tolerance": 0.085
+      },
+      {
+        "label": "circuit width / length adapted to this side view",
+        "ratio": 0.510564447884417,
+        "design_tolerance": 0.06
+      }
+    ],
+    "sources": {
+      "circuit": "https://www.man.eu/ntg_media/media/content_medien/doc/bw_master/truck_forum_1/br_MAN_Oldtimer_Booklet_de_Mai2018_screen.pdf",
+      "rally_width": "https://www.hino-global.com/corp/dakar/history_racereport/pdf/racereports2016_e.pdf",
+      "rally_track": "https://tarantas.news/posts/id24529-qxcgvravdv6wsmzgaqrr"
+    }
+  },
+  "manual_width_multiplier": 1,
+  "hub_reprojection": {
+    "rear_axle": {
+      "observed_px": [
+        287.0,
+        519.0
+      ],
+      "projected_cap_center_px": [
+        286.9999694824219,
+        517.5003662109375
+      ],
+      "reprojection_error_px": 1.4996337893730167
+    },
+    "front_axle": {
+      "observed_px": [
+        1154.0,
+        554.0
+      ],
+      "projected_cap_center_px": [
+        1154.0000610351562,
+        551.7628555297852
+      ],
+      "reprojection_error_px": 2.237144471047443
+    }
+  }
+}

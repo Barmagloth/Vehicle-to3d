@@ -2,7 +2,7 @@
   "geometry_d": {
     "length": 4.463227525353432,
     "width": 1.9784495830535889,
-    "height": 2.0130779054015875,
+    "height": 2.010064206086099,
     "wheelbase": 2.948709726333618,
     "tracks": {
       "rear_axle": 1.478649616241455,
@@ -67,11 +67,11 @@
         "design_tolerance": 0.06
       }
     ],
-    "sources": {
-      "circuit": "https://www.man.eu/ntg_media/media/content_medien/doc/bw_master/truck_forum_1/br_MAN_Oldtimer_Booklet_de_Mai2018_screen.pdf",
-      "rally_width": "https://www.hino-global.com/corp/dakar/history_racereport/pdf/racereports2016_e.pdf",
-      "rally_track": "https://tarantas.news/posts/id24529-qxcgvravdv6wsmzgaqrr"
-    }
+    "sources": [
+      "https://tarantas.news/posts/id24529-qxcgvravdv6wsmzgaqrr",
+      "https://www.hino-global.com/corp/dakar/history_racereport/pdf/racereports2016_e.pdf",
+      "https://www.man.eu/ntg_media/media/content_medien/doc/bw_master/truck_forum_1/br_MAN_Oldtimer_Booklet_de_Mai2018_screen.pdf"
+    ]
   },
   "manual_width_multiplier": 1,
   "hub_reprojection": {

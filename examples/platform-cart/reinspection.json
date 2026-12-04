@@ -1,0 +1,1119 @@
+{
+  "units": "reference tyre diameter D",
+  "checks": [
+    {
+      "id": "load_rollers.near",
+      "kind": "wheel_mount",
+      "parts": [
+        "load_rollers"
+      ],
+      "basis": "function",
+      "reason": "Five fasteners and five openings are drawn. A bolted bearing cartridge is a construction hypothesis.",
+      "brake": "unspecified",
+      "brake_matches_recipe": true,
+      "unresolved": [
+        "brake"
+      ],
+      "passed": true,
+      "bearings_seated": true,
+      "correct_rotating_group": true,
+      "mount_sectors": 5,
+      "max_flange_error_d": 3.5762786865234375e-07,
+      "max_nut_seat_error_d": 2.384185791015625e-07,
+      "open_bolt_holes": 5,
+      "through_studs": 5,
+      "expected_studs": 5,
+      "rolling_space_d": 0.023200005292892456,
+      "rolling_contact_error_d": 0.0
+    },
+    {
+      "id": "load_rollers.far",
+      "kind": "wheel_mount",
+      "parts": [
+        "load_rollers"
+      ],
+      "basis": "function",
+      "reason": "Five fasteners and five openings are drawn. A bolted bearing cartridge is a construction hypothesis.",
+      "brake": "unspecified",
+      "brake_matches_recipe": true,
+      "unresolved": [
+        "brake"
+      ],
+      "passed": true,
+      "bearings_seated": true,
+      "correct_rotating_group": true,
+      "mount_sectors": 5,
+      "max_flange_error_d": 3.5762786865234375e-07,
+      "max_nut_seat_error_d": 2.384185791015625e-07,
+      "open_bolt_holes": 5,
+      "through_studs": 5,
+      "expected_studs": 5,
+      "rolling_space_d": 0.023200005292892456,
+      "rolling_contact_error_d": 0.0
+    },
+    {
+      "id": "guide_roller.near",
+      "kind": "wheel_envelope",
+      "parts": [
+        "guide_roller"
+      ],
+      "basis": "function",
+      "reason": "Only the external wheel envelope is specified.",
+      "passed": true,
+      "radial_error_d": 0.0,
+      "bead_gap_d": 0,
+      "unresolved": [
+        "wheel attachment",
+        "brake"
+      ]
+    },
+    {
+      "id": "rub_strip / cargo_deck [seat]",
+      "parts": [
+        "cargo_deck",
+        "rub_strip"
+      ],
+      "kind": "seat",
+      "basis": "both",
+      "reason": "The sides of the edge strip rest on the rolled deck.",
+      "passed": true,
+      "signed_or_engagement_d": 0,
+      "sides_checked": 2,
+      "min_d": -0.003,
+      "max_d": 0.003,
+      "gap_d": 0,
+      "penetration_sample_d": 0,
+      "triangle_crossing": true
+    },
+    {
+      "id": "stanchion / cargo_deck [fitted_seat]",
+      "parts": [
+        "cargo_deck",
+        "stanchion"
+      ],
+      "kind": "fitted_seat",
+      "basis": "both",
+      "reason": "The bracket flanges meet the deck underside.",
+      "passed": true,
+      "signed_or_engagement_d": -2.7814103304990567e-05,
+      "sides_checked": 2,
+      "min_d": -0.002,
+      "max_d": 0.005,
+      "gap_d": 0,
+      "penetration_sample_d": 2.7814103304990567e-05,
+      "triangle_crossing": true
+    },
+    {
+      "id": "load_rollers / stanchion [fitted_seat]",
+      "parts": [
+        "load_rollers",
+        "stanchion"
+      ],
+      "kind": "fitted_seat",
+      "basis": "both",
+      "reason": "The rear axle passes through the two support brackets.",
+      "passed": true,
+      "signed_or_engagement_d": 0,
+      "sides_checked": 2,
+      "min_d": -0.002,
+      "max_d": 0.005,
+      "gap_d": 0,
+      "penetration_sample_d": 0,
+      "triangle_crossing": true
+    },
+    {
+      "id": "swivel_crown / cargo_deck [seat]",
+      "parts": [
+        "cargo_deck",
+        "swivel_crown"
+      ],
+      "kind": "seat",
+      "basis": "both",
+      "reason": "The caster top plate touches the deck underside.",
+      "passed": true,
+      "signed_or_engagement_d": -0.0014576315879821777,
+      "sides_checked": 1,
+      "min_d": -0.003,
+      "max_d": 0.003,
+      "gap_d": 0,
+      "penetration_sample_d": 0.0014576315879821777,
+      "triangle_crossing": true
+    },
+    {
+      "id": "caster_fork / swivel_crown [fitted_seat]",
+      "parts": [
+        "caster_fork",
+        "swivel_crown"
+      ],
+      "kind": "fitted_seat",
+      "basis": "both",
+      "reason": "The two fork cheeks are seated against the top plate.",
+      "passed": true,
+      "signed_or_engagement_d": 0,
+      "sides_checked": 2,
+      "min_d": -0.002,
+      "max_d": 0.005,
+      "gap_d": 0,
+      "penetration_sample_d": 0,
+      "triangle_crossing": true
+    },
+    {
+      "id": "guide_roller / caster_fork [wheel_clearance]",
+      "parts": [
+        "caster_fork",
+        "guide_roller"
+      ],
+      "kind": "wheel_clearance",
+      "basis": "both",
+      "reason": "The wheel rotates between the cheeks.",
+      "passed": true,
+      "min_d": 0.002,
+      "signed_tyre_sample_d": 0.0031605460681021214,
+      "conflicting_sweeps": [],
+      "gap_d": 0.0031605460681021214,
+      "penetration_sample_d": 0,
+      "triangle_crossing": false
+    },
+    {
+      "id": "handle_socket / cargo_deck [fitted_seat]",
+      "parts": [
+        "cargo_deck",
+        "handle_socket"
+      ],
+      "kind": "fitted_seat",
+      "basis": "both",
+      "reason": "Handle sockets seat on the rear corner of the deck.",
+      "passed": true,
+      "signed_or_engagement_d": 0,
+      "sides_checked": 2,
+      "min_d": -0.002,
+      "max_d": 0.005,
+      "gap_d": 0,
+      "penetration_sample_d": 0,
+      "triangle_crossing": true
+    },
+    {
+      "id": "push_stays / handle_socket [tube_port start]",
+      "parts": [
+        "handle_socket",
+        "push_stays"
+      ],
+      "kind": "tube_port",
+      "basis": "both",
+      "reason": "Both uprights terminate in sockets.",
+      "passed": true,
+      "end": "start",
+      "max_end_gap_d": 0.00023331506235990673
+    },
+    {
+      "id": "push_stays / push_bar [tube_port end]",
+      "parts": [
+        "push_bar",
+        "push_stays"
+      ],
+      "kind": "tube_port",
+      "basis": "both",
+      "reason": "The grip runs between the tips of the two uprights.",
+      "passed": true,
+      "end": "end",
+      "max_end_gap_d": 0.00024172943085432053
+    },
+    {
+      "id": "corner_guard / cargo_deck [fitted_seat]",
+      "parts": [
+        "cargo_deck",
+        "corner_guard"
+      ],
+      "kind": "fitted_seat",
+      "basis": "both",
+      "reason": "The detachable front buffer fits around the leading edge.",
+      "passed": true,
+      "signed_or_engagement_d": 0,
+      "sides_checked": 1,
+      "min_d": -0.002,
+      "max_d": 0.005,
+      "gap_d": 0,
+      "penetration_sample_d": 0,
+      "triangle_crossing": true
+    }
+  ],
+  "corrections": [],
+  "review": {
+    "coverage": {
+      "recipe_parts": 11,
+      "parts_with_geometry": 11,
+      "parts_with_functional_checks": 11,
+      "scene_geometry_objects": 57,
+      "physical_meshes": 57,
+      "open_physical_surfaces": [],
+      "contact_components": 2,
+      "meshes_without_root_contact_path": 4,
+      "contact_tolerance_d": 0.003,
+      "penetration_review_threshold_d": 0.003,
+      "surface_markings": 0,
+      "empty_meshes": [],
+      "unowned": [],
+      "all_physical_pairs": 1596,
+      "rejected_by_bounds": 1399,
+      "narrow_phase": 197,
+      "triangle_crossing_pairs": 65
+    },
+    "parts": {
+      "cargo_deck": {
+        "kind": "shell",
+        "meshes": [
+          "cargo_deck.body"
+        ],
+        "checks": [
+          "corner_guard / cargo_deck [fitted_seat]",
+          "handle_socket / cargo_deck [fitted_seat]",
+          "rub_strip / cargo_deck [seat]",
+          "stanchion / cargo_deck [fitted_seat]",
+          "swivel_crown / cargo_deck [seat]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "rub_strip": {
+        "kind": "shell",
+        "meshes": [
+          "rub_strip.body",
+          "rub_strip.opposite"
+        ],
+        "checks": [
+          "rub_strip / cargo_deck [seat]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "stanchion": {
+        "kind": "shell",
+        "meshes": [
+          "stanchion.body",
+          "stanchion.opposite"
+        ],
+        "checks": [
+          "load_rollers / stanchion [fitted_seat]",
+          "stanchion / cargo_deck [fitted_seat]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "load_rollers": {
+        "kind": "wheel",
+        "meshes": [
+          "load_rollers.axle",
+          "load_rollers.near.tyre",
+          "load_rollers.near.lip",
+          "load_rollers.near.vented_rim",
+          "load_rollers.near.inner_race",
+          "load_rollers.near.outer_race",
+          "load_rollers.near.rolling_elements",
+          "load_rollers.near.retainer",
+          "load_rollers.near.hub",
+          "load_rollers.near.cap",
+          "load_rollers.near.stud.1",
+          "load_rollers.near.lug.1",
+          "load_rollers.near.stud.2",
+          "load_rollers.near.lug.2",
+          "load_rollers.near.stud.3",
+          "load_rollers.near.lug.3",
+          "load_rollers.near.stud.4",
+          "load_rollers.near.lug.4",
+          "load_rollers.near.stud.5",
+          "load_rollers.near.lug.5",
+          "load_rollers.far.tyre",
+          "load_rollers.far.lip",
+          "load_rollers.far.vented_rim",
+          "load_rollers.far.inner_race",
+          "load_rollers.far.outer_race",
+          "load_rollers.far.rolling_elements",
+          "load_rollers.far.retainer",
+          "load_rollers.far.hub",
+          "load_rollers.far.cap",
+          "load_rollers.far.stud.1",
+          "load_rollers.far.lug.1",
+          "load_rollers.far.stud.2",
+          "load_rollers.far.lug.2",
+          "load_rollers.far.stud.3",
+          "load_rollers.far.lug.3",
+          "load_rollers.far.stud.4",
+          "load_rollers.far.lug.4",
+          "load_rollers.far.stud.5",
+          "load_rollers.far.lug.5"
+        ],
+        "checks": [
+          "load_rollers / stanchion [fitted_seat]",
+          "load_rollers.far",
+          "load_rollers.near"
+        ],
+        "failed_checks": [],
+        "status": "review",
+        "reasons": [
+          "unspecified mechanism: brake",
+          "interpenetration to review"
+        ]
+      },
+      "swivel_crown": {
+        "kind": "shell",
+        "meshes": [
+          "swivel_crown.body"
+        ],
+        "checks": [
+          "caster_fork / swivel_crown [fitted_seat]",
+          "swivel_crown / cargo_deck [seat]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "caster_fork": {
+        "kind": "shell",
+        "meshes": [
+          "caster_fork.body",
+          "caster_fork.opposite"
+        ],
+        "checks": [
+          "caster_fork / swivel_crown [fitted_seat]",
+          "guide_roller / caster_fork [wheel_clearance]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "guide_roller": {
+        "kind": "wheel",
+        "meshes": [
+          "guide_roller.near.tyre",
+          "guide_roller.near.lip",
+          "guide_roller.near.vented_rim",
+          "guide_roller.near.cap"
+        ],
+        "checks": [
+          "guide_roller / caster_fork [wheel_clearance]",
+          "guide_roller.near"
+        ],
+        "failed_checks": [],
+        "status": "review",
+        "reasons": [
+          "unspecified mechanism: brake, wheel attachment",
+          "no contact path to assembly root"
+        ]
+      },
+      "handle_socket": {
+        "kind": "shell",
+        "meshes": [
+          "handle_socket.body",
+          "handle_socket.opposite"
+        ],
+        "checks": [
+          "handle_socket / cargo_deck [fitted_seat]",
+          "push_stays / handle_socket [tube_port start]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "push_stays": {
+        "kind": "tube",
+        "meshes": [
+          "push_stays.body",
+          "push_stays.opposite"
+        ],
+        "checks": [
+          "push_stays / handle_socket [tube_port start]",
+          "push_stays / push_bar [tube_port end]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "push_bar": {
+        "kind": "shell",
+        "meshes": [
+          "push_bar.body"
+        ],
+        "checks": [
+          "push_stays / push_bar [tube_port end]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      },
+      "corner_guard": {
+        "kind": "shell",
+        "meshes": [
+          "corner_guard.body"
+        ],
+        "checks": [
+          "corner_guard / cargo_deck [fitted_seat]"
+        ],
+        "failed_checks": [],
+        "status": "pass",
+        "reasons": []
+      }
+    },
+    "meshes": {
+      "cargo_deck.body": {
+        "part": "cargo_deck",
+        "role": "physical",
+        "neighbours": 10,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "caster_fork.body": {
+        "part": "caster_fork",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "caster_fork.opposite": {
+        "part": "caster_fork",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "corner_guard.body": {
+        "part": "corner_guard",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "guide_roller.near.cap": {
+        "part": "guide_roller",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": false,
+        "closed_surface": true
+      },
+      "guide_roller.near.lip": {
+        "part": "guide_roller",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": false,
+        "closed_surface": true
+      },
+      "guide_roller.near.tyre": {
+        "part": "guide_roller",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": false,
+        "closed_surface": true
+      },
+      "guide_roller.near.vented_rim": {
+        "part": "guide_roller",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": false,
+        "closed_surface": true
+      },
+      "handle_socket.body": {
+        "part": "handle_socket",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "handle_socket.opposite": {
+        "part": "handle_socket",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.axle": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 6,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.cap": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.hub": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 8,
+        "penetration_flags": [
+          "load_rollers.far.vented_rim"
+        ],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.inner_race": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lip": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lug.1": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lug.2": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lug.3": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lug.4": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.lug.5": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.outer_race": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.retainer": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.rolling_elements": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.stud.1": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.stud.2": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.stud.3": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.stud.4": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.stud.5": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.tyre": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.far.vented_rim": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 12,
+        "penetration_flags": [
+          "load_rollers.far.hub"
+        ],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.cap": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.hub": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 8,
+        "penetration_flags": [
+          "load_rollers.near.vented_rim"
+        ],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.inner_race": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lip": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lug.1": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lug.2": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lug.3": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lug.4": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.lug.5": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.outer_race": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.retainer": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.rolling_elements": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.stud.1": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.stud.2": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.stud.3": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.stud.4": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.stud.5": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.tyre": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "load_rollers.near.vented_rim": {
+        "part": "load_rollers",
+        "role": "physical",
+        "neighbours": 12,
+        "penetration_flags": [
+          "load_rollers.near.hub"
+        ],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "push_bar.body": {
+        "part": "push_bar",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "push_stays.body": {
+        "part": "push_stays",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "push_stays.opposite": {
+        "part": "push_stays",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "rub_strip.body": {
+        "part": "rub_strip",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "rub_strip.opposite": {
+        "part": "rub_strip",
+        "role": "physical",
+        "neighbours": 1,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "stanchion.body": {
+        "part": "stanchion",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "stanchion.opposite": {
+        "part": "stanchion",
+        "role": "physical",
+        "neighbours": 2,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      },
+      "swivel_crown.body": {
+        "part": "swivel_crown",
+        "role": "physical",
+        "neighbours": 3,
+        "penetration_flags": [],
+        "isolated": false,
+        "has_contact_path_to_root": true,
+        "closed_surface": true
+      }
+    },
+    "contact_components": [
+      {
+        "mesh_count": 53,
+        "roots": [
+          "cargo_deck"
+        ],
+        "meshes": [
+          "cargo_deck.body",
+          "caster_fork.body",
+          "caster_fork.opposite",
+          "corner_guard.body",
+          "handle_socket.body",
+          "handle_socket.opposite",
+          "load_rollers.axle",
+          "load_rollers.far.cap",
+          "load_rollers.far.hub",
+          "load_rollers.far.inner_race",
+          "load_rollers.far.lip",
+          "load_rollers.far.lug.1",
+          "load_rollers.far.lug.2",
+          "load_rollers.far.lug.3",
+          "load_rollers.far.lug.4",
+          "load_rollers.far.lug.5",
+          "load_rollers.far.outer_race",
+          "load_rollers.far.retainer",
+          "load_rollers.far.rolling_elements",
+          "load_rollers.far.stud.1",
+          "load_rollers.far.stud.2",
+          "load_rollers.far.stud.3",
+          "load_rollers.far.stud.4",
+          "load_rollers.far.stud.5",
+          "load_rollers.far.tyre",
+          "load_rollers.far.vented_rim",
+          "load_rollers.near.cap",
+          "load_rollers.near.hub",
+          "load_rollers.near.inner_race",
+          "load_rollers.near.lip",
+          "load_rollers.near.lug.1",
+          "load_rollers.near.lug.2",
+          "load_rollers.near.lug.3",
+          "load_rollers.near.lug.4",
+          "load_rollers.near.lug.5",
+          "load_rollers.near.outer_race",
+          "load_rollers.near.retainer",
+          "load_rollers.near.rolling_elements",
+          "load_rollers.near.stud.1",
+          "load_rollers.near.stud.2",
+          "load_rollers.near.stud.3",
+          "load_rollers.near.stud.4",
+          "load_rollers.near.stud.5",
+          "load_rollers.near.tyre",
+          "load_rollers.near.vented_rim",
+          "push_bar.body",
+          "push_stays.body",
+          "push_stays.opposite",
+          "rub_strip.body",
+          "rub_strip.opposite",
+          "stanchion.body",
+          "stanchion.opposite",
+          "swivel_crown.body"
+        ]
+      },
+      {
+        "mesh_count": 4,
+        "roots": [],
+        "meshes": [
+          "guide_roller.near.cap",
+          "guide_roller.near.lip",
+          "guide_roller.near.tyre",
+          "guide_roller.near.vented_rim"
+        ]
+      }
+    ],
+    "penetrations": [
+      {
+        "meshes": [
+          "load_rollers.far.hub",
+          "load_rollers.far.vented_rim"
+        ],
+        "parts": [
+          "load_rollers",
+          "load_rollers"
+        ],
+        "sample_d": 0.0040234,
+        "within_assembly": true,
+        "declared_kinds": [],
+        "disposition": "review"
+      },
+      {
+        "meshes": [
+          "load_rollers.near.hub",
+          "load_rollers.near.vented_rim"
+        ],
+        "parts": [
+          "load_rollers",
+          "load_rollers"
+        ],
+        "sample_d": 0.0040234,
+        "within_assembly": true,
+        "declared_kinds": [],
+        "disposition": "review"
+      }
+    ],
+    "isolated_meshes": [],
+    "unclassified_intersections": [
+      {
+        "meshes": [
+          "load_rollers.far.hub",
+          "load_rollers.far.vented_rim"
+        ],
+        "parts": [
+          "load_rollers",
+          "load_rollers"
+        ],
+        "sample_d": 0.0040234,
+        "within_assembly": true,
+        "declared_kinds": [],
+        "disposition": "review"
+      },
+      {
+        "meshes": [
+          "load_rollers.near.hub",
+          "load_rollers.near.vented_rim"
+        ],
+        "parts": [
+          "load_rollers",
+          "load_rollers"
+        ],
+        "sample_d": 0.0040234,
+        "within_assembly": true,
+        "declared_kinds": [],
+        "disposition": "review"
+      }
+    ],
+    "parts_without_detected_contact": [],
+    "method": "All pairs of evaluated physical objects including siblings. Gap and material depth use sampled vertices/face centres and BVH triangle intersections. Depths are lower bounds; gaps between sampled surfaces are estimates. Ink uses UV/host checks separately."
+  }
+}

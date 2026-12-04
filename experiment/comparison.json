@@ -77,7 +77,7 @@
       }
     },
     "after": {
-      "external_iou": 0.9655,
+      "external_iou": 0.965,
       "external_roi": [
         54,
         40,
@@ -86,18 +86,18 @@
       ],
       "regions": {
         "whole": {
-          "iou": 0.960301371897922,
-          "boundary_mean_px": 13.680318419768911,
-          "boundary_p95_px": 77.13298915210592
+          "iou": 0.9587954190563488,
+          "boundary_mean_px": 16.285077167224365,
+          "boundary_p95_px": 93.79014674131871
         },
         "lower_cab": {
-          "iou": 0.9590606653620353,
-          "boundary_mean_px": 10.116086158809772,
-          "boundary_p95_px": 46.54263570039802
+          "iou": 0.9591682974559687,
+          "boundary_mean_px": 10.145936095071653,
+          "boundary_p95_px": 46.563631592070884
         },
         "overhang": {
-          "iou": 0.9413329111920216,
-          "boundary_mean_px": 5.503754529282112,
+          "iou": 0.9414595535855628,
+          "boundary_mean_px": 5.495527306509211,
           "boundary_p95_px": 22.02271554554524
         }
       },

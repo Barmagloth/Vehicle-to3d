@@ -10,8 +10,15 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from recipe import points_px, wheel_frame
+from wheel_spec import resolve as wheel_spec, rim_topology
 from vehicle_design import layout
-from front_form import build_front, build_service_surfaces
+from interface_rules import relations
+from apertures import side_vent, fixed_side_window
+from joint_geometry import paired_polygons
+from wheel_end import fixed_beam, install_end
+from interface_audit import Inspector, relief
+from seat_fitting import fit_attachments, refine_pockets, route_outside
+from marking import fit_marks
 
 job = json.loads(Path(sys.argv[sys.argv.index("--") + 1]).read_text(encoding="utf-8"))
 out = Path(job["output"])
@@ -20,13 +27,17 @@ W, H = job["image_size"]
 x_origin, ground, D = wheel_frame(rec, W, H)
 design=layout(rec,W,H)
 manual_width=job["width_scale"]
+engineering = job.get("interface_mode", "off") == "repair"
+rules = relations(rec)
 yscale=manual_width*design["body_scale"]
 camera_spec=design["camera"]
-roles=design["style"].get("source_roles",{})
+skin_template=rec.get("design",{}).get("skin_template")
+roles=design["style"].get("source_roles",{}) if skin_template=="faceted_cab" else {}
 active_anchor=None
 cab_taper_active=False
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
+scene["reference_size"]=[W,H]
 vehicle = bpy.data.collections.new("Assembly")
 scene.collection.children.link(vehicle)
 studio = bpy.data.collections.new("Studio")
@@ -101,14 +112,8 @@ def linear(s):
     return s / 12.92 if s <= .04045 else ((s + .055) / 1.055)**2.4
 
 
-palette = {
-    "ivory": ("ddd8bb", .22, .45), "light": ("f2efd7", .17, .45),
-    "graphite": ("303630", .47, .46), "rubber": ("282c29", .02, .79),
-    "steel": ("697677", .73, .37), "alloy": ("b9b8a4", .68, .32),
-    "bluegray": ("556669", .55, .49), "glass": ("34474b", .30, .18),
-    "red": ("a9251b", .34, .42), "oxide": ("665044", .38, .67),
-    "amber": ("c58b42", .32, .31), "ink": ("484a3d", .08, .74),
-}
+from surface_palette import palette_for
+palette,base_class=palette_for(rec)
 mats = {}
 for name, (color, metal, rough) in palette.items():
     mat = bpy.data.materials.new(name)
@@ -118,6 +123,11 @@ for name, (color, metal, rough) in palette.items():
     bsdf.inputs["Base Color"].default_value = mat.diffuse_color
     bsdf.inputs["Metallic"].default_value = metal
     bsdf.inputs["Roughness"].default_value = rough
+    if engineering and base_class[name]=="glass":
+        bsdf.inputs["Metallic"].default_value=.025
+        bsdf.inputs["Transmission Weight"].default_value=.36
+        bsdf.inputs["IOR"].default_value=1.48
+        bsdf.inputs["Coat Weight"].default_value=.18
     mats[name] = mat
 
 
@@ -147,7 +157,7 @@ def mesh(name, vertices, faces, material, parent, origin=None, smooth=False, bev
     return obj
 
 
-def profile(name, xy, d0, d1, material, parent, radius=0, sections=None):
+def profile(name, xy, d0, d1, material, parent, radius=0, sections=None, construction=None):
     n=len(xy)
     cx=sum(q[0] for q in xy)/n
     cy=sum(q[1] for q in xy)/n
@@ -161,11 +171,23 @@ def profile(name, xy, d0, d1, material, parent, radius=0, sections=None):
     for j in range(len(rings)-1):
         base=j*n
         faces.extend((base+i,base+(i+1)%n,base+n+(i+1)%n,base+n+i) for i in range(n))
+    if construction:
+        shell_faces=faces[2:] if construction["form"]=="perimeter_band" else faces
+        obj=mesh(name,vertices,shell_faces,material,parent)
+        wall=obj.modifiers.new("Formed wall","SOLIDIFY")
+        wall.thickness=construction["wall_d"]
+        wall.offset=-1
+        wall.use_even_offset=False
+        edge=obj.modifiers.new("Fold radius","BEVEL")
+        edge.width=min(radius,wall.thickness*.32)
+        edge.segments=3
+        obj["construction"]=construction["form"]
+        return obj
     return mesh(name,vertices,faces,material,parent,bevel=radius)
 
 
 def cross_section(name, center, radius, half_width, section, material, parent,
-                  outward=-1, segments=96, holes=None):
+                  outward=-1, segments=96, holes=None, bolts=0):
     # Rotate one radial/axial profile around the Y axis. Optional gaps form real rim openings.
     cx, cy, cz = center
     verts=[]
@@ -177,6 +199,8 @@ def cross_section(name, center, radius, half_width, section, material, parent,
             verts.append((cx+radius*r*math.cos(a),cy+outward*half_width*s,cz+radius*r*math.sin(a)))
     for i in range(rings):
         next_i=(i+1)%rings
+        if bolts and i in (0,rings-2):
+            continue
         for j in range(segments):
             if holes and i in holes["bands"] and j % holes["period"] in holes["gap"]:
                 continue
@@ -194,7 +218,13 @@ def cross_section(name, center, radius, half_width, section, material, parent,
                 k=(j+1)%segments
                 faces.extend([(f*segments+j,(b+1)*segments+j,(b+1)*segments+k,f*segments+k),
                               ((f+1)*segments+j,b*segments+j,b*segments+k,(f+1)*segments+k)])
-    return mesh(name,verts,faces,material,parent,origin=center,smooth=True)
+    if bolts:
+        from wheel_end import perforated_disc
+        perforated_disc(verts,faces,center,radius,segments,rings,bolts)
+    obj=mesh(name,verts,faces,material,parent,origin=center,smooth=True)
+    if bolts:
+        obj["bolt_bores"]=bolts
+    return obj
 
 
 def cylinder_y(name, center, r, half_width, material, parent, seg=36):
@@ -225,15 +255,29 @@ def wheelset(part, xy, parent):
     half=(d1-d0)/2
     axle_x=xz(xy[0][0],xy[0][1],active_anchor)[0]
     center=Vector((axle_x,0,r))
-    cylinder_y(key+".axle", center if part["mirror"] else (axle_x,depth,r),
-               .14*r, abs(depth) if part["mirror"] else half, "steel", parent)
     sides=[(depth,-1,"near")]
     if part["mirror"]:
         sides.append((-depth,1,"far"))
+    recess=part.get("hub_recess")
+    shift=(.84-(1-2*recess)) if recess is not None else 0
+    spec=wheel_spec(part,mats)
+    bolted=spec["mount"]=="bolted_cartridge"
+    lug_count=spec.get("bolt_count",0)
+    if engineering and bolted:
+        fixed_beam(mesh,key,center,sides,r,half,shift,parent)
+    elif bolted:
+        cylinder_y(key+".axle", center if part["mirror"] else (axle_x,depth,r),
+                   .14*r, abs(depth) if part["mirror"] else half, "steel", parent)
     for y, sign, side in sides:
         mid=Vector((axle_x,y,r))
         prefix=key+"."+side
         pivot=empty(prefix, mid, parent)
+        pivot["mount"]=spec["mount"]
+        pivot["brake"]=spec["brake"]
+        pivot["construction_basis"]=spec["reason"]
+        probes.append(dict(id=prefix,kind="wheel_mount" if bolted else "wheel_envelope",reason=spec["reason"],
+                           basis="reference" if spec["basis"]=="seen" else "function",brake=spec["brake"],
+                           mid=mid,r=r,half=half,sign=sign,shift=shift,lugs=lug_count))
         pivot["joint_type"]="revolute"
         pivot["axis_blender_local"]=[0.0,1.0,0.0]
         pivot["axis_gltf_local"]=[0.0,0.0,-1.0]
@@ -245,30 +289,62 @@ def wheelset(part, xy, parent):
               (1,.06),(.982,.08),(.982,.105),(1,.122),(1,.47),(.984,.495),
               (.984,.52),(1,.541),(.997,.68),(.966,.87),(.905,.965),
               (.830,1.02),(.756,1.015),(.688,.93)]
-        cross_section(prefix+".tyre",mid,r,half,tire,"rubber",pivot,sign)
+        if spec["tyre"]=="smooth":
+            tire=[pair for i,pair in enumerate(tire) if i not in (6,7,8,9,10,11,12,13,14,15,16,17)]
+        if engineering:
+            bead = [(.708,-.96),(.703,-.90),(.685,-.78),(.682,-.60),(.682,.66),
+                    (.688,.78),(.705,.86),(.724,.90),(.754,.93),(.758,.955)]
+            tire = tire[1:-3] + [(.830,1.02),(.792,1.015),(.770,.984)] + list(reversed(bead))
+        tyre=cross_section(prefix+".tyre",mid,r,half,tire,"rubber",pivot,sign)
+        if engineering:
+            tyre["sweep_section"]=[v for pair in tire for v in pair]
+            tyre["sweep_radius"]=r
+            tyre["sweep_half_width"]=half
+            tyre["outward"]=sign
         rim=[(.68,.96),(.729,.985),(.762,.98),(.760,.912),(.726,.868),
              (.682,.82),(.658,.60),(.656,-.70),(.67,-.76),(.691,-.75)]
+        if engineering:
+            rim = bead + [(.756,.975),(.740,.985),(.712,.968),(.687,.925),(.666,.84),
+                          (.649,.73),(.649,-.76),(.665,-.875),(.689,-.962)]
         cross_section(prefix+".lip",mid,r,half,rim,"alloy",pivot,sign)
-        large_red=part["material"]=="red"
         plate_pos=min(.32,1-2*part.get("hub_recess",.16)-.5) if "hub_recess" in part else .32
-        cylinder_y(prefix+".inner_plate",(axle_x,y+sign*half*plate_pos,r),r*.649,half*.044,
-                   "graphite",pivot,seg=72)
+        if not engineering and bolted:
+            cylinder_y(prefix+".inner_plate",(axle_x,y+sign*half*plate_pos,r),r*.649,half*.044,
+                       "graphite",pivot,seg=72)
         dish=[(.21,.68),(.305,.72),(.40,.61),(.565,.61),(.642,.71),(.687,.89),
               (.696,.83),(.65,.62),(.565,.49),(.40,.49),(.30,.60),(.21,.56)]
-        period=24 if large_red else 8
-        gap=list(range(3,16)) if large_red else [2,3,4]
-        recess=part.get("hub_recess")
-        shift=(.84-(1-2*recess)) if recess is not None else 0
+        bolts=lug_count if engineering and bolted else 0
+        divisions,openings=rim_topology(spec,bolts)
         if shift:
             dish=[(rad,off-shift*max(0,min(1,(.69-rad)/.42))) for rad,off in dish]
-        cross_section(prefix+".vented_rim",mid,r,half,dish,part["material"],pivot,sign,
-                      holes={"bands":(2,8),"period":period,"gap":gap})
+        if engineering:
+            dish[4:8]=[(.644,.74),(.67835,.89),(.658,.795),(.642,.62)]
+            dish[0:2]=[(.21,.68-shift),(.397,.68-shift)]
+            dish[-2:]=[(.397,.56-shift),(.21,.56-shift)]
+        disc=cross_section(prefix+".vented_rim",mid,r,half,dish,part["material"],pivot,sign,
+                      segments=divisions,holes=openings,bolts=bolts)
         ring=[(.651,.92),(.686,.985),(.701,.984),(.702,.954),(.682,.917),(.650,.901)]
-        cross_section(prefix+".trim",mid,r,half,ring,"oxide" if large_red else "red",pivot,sign)
+        if engineering:
+            ring = [(.687,.925),(.712,.968),(.740,.985),(.740,.997),(.709,.983),(.685,.944)]
+        if "trim_material" in spec:
+            cross_section(prefix+".trim",mid,r,half,ring,spec["trim_material"],pivot,sign)
+        cap_material=spec.get("cap_material","graphite")
+        if engineering and bolted:
+            install_end(mesh,empty,mid,sign,prefix,r,half,shift,pivot,parent,spec)
+            continue
+        if not bolted:
+            face=(.68-shift)*half
+            back=(.56-shift)*half
+            cap_depth=(.84-shift)*half
+            from wheel_end import turned
+            cap=turned(mesh,prefix+".cap",mid,sign,[(.213*r,back),(.210*r,face),(.19*r,cap_depth)],
+                       cap_material,pivot,origin=mid+Vector((0,sign*cap_depth,0)),solid=True)
+            cap["function"]="Visible hub envelope; attachment and bearing geometry unresolved"
+            continue
         cylinder_y(prefix+".hub", (axle_x,y+sign*(.70-shift)*half,r),r*.24,.115*half,"graphite",pivot)
-        cylinder_y(prefix+".cap", (axle_x,y+sign*(.84-shift)*half,r),r*.115,.08*half,"steel" if large_red else "oxide",pivot)
-        for i in range(6 if large_red else 8):
-            ang=tau*i/(6 if large_red else 8)
+        cylinder_y(prefix+".cap", (axle_x,y+sign*(.84-shift)*half,r),r*.115,.08*half,cap_material,pivot)
+        for i in range(lug_count):
+            ang=tau*i/lug_count
             pos=(axle_x+.27*r*math.cos(ang),y+sign*(.78-shift)*half,r+.27*r*math.sin(ang))
             cylinder_y(prefix+".lug."+str(i+1),pos,r*.024,half*.045,"steel",pivot,seg=6)
 
@@ -369,8 +445,28 @@ def part_group(key):
     return group
 
 
+probes=[]
+apertures={r["part"]:r for r in rules if r["kind"]=="louver"}
+windows=[]
+skip=set(apertures)
+for r in rules:
+    if r["kind"]!="glazing":
+        continue
+    try:
+        paired_polygons(points_px(parts[r["host"]],rec,W,H),points_px(parts[r["part"]],rec,W,H))
+    except ValueError as error:
+        probes.append(dict(id=r["part"],kind="unresolved",reason=str(error)))
+        continue
+    windows.append(r)
+    skip.update((r["host"],r["part"]))
+    skip.update(p["id"] for p in parts.values() if p["parent"]==r["part"] and p.get("feature")=="bonded_glass_strip")
+if roles:
+    skip.add(roles["glass"])
+
 for key, part in parts.items():
     group=part_group(key)
+    if engineering and key in skip:
+        continue
     set_anchor(part)
     xy=points_px(part,rec,W,H)
     d0,d1=part["depth"]
@@ -393,30 +489,38 @@ for key, part in parts.items():
         name=key+suffix
         if part["kind"]=="shell":
             sections=part.get("sections")
-            if key==roles.get("glass"):
-                # Windscreen folds back at the two corner facets; the central pane keeps its rake.
-                forward=1 if rec["design"]["direction"]=="right" else -1
-                sections=[(t,1,sz,dx*forward,dz) for t,sz,dx,dz in
-                          [(0,.97,-.050,-.007),(.12,.994,-.018,0),(.28,1,0,.004),
-                           (.72,1,0,.004),(.88,.994,-.018,0),(1,.97,-.050,-.007)]]
-            if key==roles.get("blade"):
-                forward=1 if rec["design"]["direction"]=="right" else -1
-                sections=[(t,1,sz,dx*forward,dz) for t,sz,dx,dz in
-                          [(0,.93,-.018,0),(.12,1,0,0),(.35,.75,-.055,.013),
-                           (.65,.75,-.055,.013),(.88,1,0,0),(1,.93,-.018,0)]]
-
             if sections and sign>0:
                 sections=[(1-v[0],*v[1:]) for v in reversed(sections)]
-            profile(name,xy,a,b,part["material"],group,part["size"],sections)
+            profile(name,xy,a,b,part["material"],group,part["size"],sections,part.get("construction") if engineering else None)
         elif part["kind"]=="tube":
             tube(name,xy,(a+b)/2,part["size"],part["material"],group)
         elif part["kind"]=="grille":
             grille(name,xy,a,b,part,group,sign)
 
 
-if roles:
-    build_front(rec,design,parts,groups,lambda p:points_px(p,rec,W,H),xyz,set_anchor,mesh,empty,D)
-build_service_surfaces(rec,design,groups,vehicle,mesh,empty)
+bpy.context.view_layer.update()
+for rule in windows:
+    fixed_side_window(rule,parts,groups,lambda p:points_px(p,rec,W,H),xyz,set_anchor,mesh,engineering,probes,D)
+for key, rule in apertures.items():
+    part=parts[key]
+    set_anchor(part)
+    xy=points_px(part,rec,W,H)
+    for sign,suffix in [(-1,".body")]+([(1,".opposite")] if part["mirror"] else []):
+        host=vehicle.objects.get(rule["host"]+suffix) or vehicle.objects.get(rule["host"]+".body")
+        if host is not None:
+            side_vent(rule,part,host,sign,suffix,xy,xyz,mesh,groups[key],engineering,probes,D)
+        if host is None or probes[-1]["kind"]=="unresolved":
+            if host is None:
+                probes.append(dict(id=key+suffix,kind="unresolved",reason="No matching host surface"))
+            if engineering:
+                a,b=part["depth"]
+                if sign>0: a,b=-b,-a
+                grille(key+suffix,xy,a,b,part,groups[key],sign)
+if skin_template=="faceted_cab":
+    from templates.faceted_cab import build_front, build_service_surfaces
+    build_front(rec,design,parts,groups,lambda p:points_px(p,rec,W,H),xyz,set_anchor,mesh,empty,D,engineering,probes)
+    build_service_surfaces(rec,design,groups,vehicle,mesh,empty,engineering,probes)
+
 set_anchor(None)
 
 def camera(name, pos, target, scale):
@@ -526,7 +630,7 @@ def part_pass(path):
             m.use_nodes=True
             nt=m.node_tree
             emission=nt.nodes.new("ShaderNodeEmission")
-            emission.inputs[0].default_value=(float(white),key[0]/255,0,1)
+            emission.inputs[0].default_value=(float(white),(key[0]&255)/255,(key[0]>>8)/255,1)
             nt.links.new(emission.outputs[0],nt.nodes.get("Material Output").inputs["Surface"])
             cache[key]=m
         obj.data.materials[0]=cache[key]
@@ -542,29 +646,37 @@ def part_pass(path):
     bpy.ops.render.render(write_still=True)
 
 
+moves=relief(rules,groups) if engineering else []
+if engineering:
+    moves+=fit_attachments(rules,parts,groups)
+    moves+=route_outside(rules)
+    moves+=refine_pockets(rules,parts,groups)
+    fit_marks(parts)
+    for obj in vehicle.objects:
+        if obj.type=="MESH":
+            obj.data.validate(clean_customdata=False)
 bpy.context.view_layer.update()
+if job.get("collect_interfaces"):
+    inspector=Inspector(vehicle,parts)
+    diagnosis=inspector.report(probes,rules,parts,moves)
+    if not job.get("pass_only"):
+        inputs = bpy.data.texts.new("assembly-inspection.json")
+        inputs.write(json.dumps({"recipe": rec, "probes": probes}, ensure_ascii=False, default=list))
+        inputs.use_fake_user = True
+    (out/"interface-state.json").write_text(json.dumps(diagnosis,indent=2,ensure_ascii=False),encoding="utf-8")
 if job.get("pass_only"):
     part_pass(out/"part-pass.png")
     sys.exit(0)
 
 dg=bpy.context.evaluated_depsgraph_get()
 import numpy as np
-low=np.full(3,np.inf)
-high=-low
-for obj in vehicle.objects:
-    if obj.type not in ("MESH","CURVE"):
-        continue
-    ob=obj.evaluated_get(dg)
-    evaluated=ob.to_mesh()
-    if evaluated is not None and len(evaluated.vertices):
-        flat=np.empty(len(evaluated.vertices)*3,dtype=np.float32)
-        evaluated.vertices.foreach_get("co",flat)
-        matrix=np.asarray(ob.matrix_world)
-        vertices=flat.reshape(-1,3)@matrix[:3,:3].T+matrix[:3,3]
-        low=np.minimum(low,vertices.min(axis=0))
-        high=np.maximum(high,vertices.max(axis=0))
-    ob.to_mesh_clear()
-dims=high-low
+from camera_fit import scene_vertices,frame
+scene_points=scene_vertices(vehicle,dg)
+dims=np.ptp(scene_points,axis=0)
+frame(beauty_cam,scene_points,1100,620)
+frame(front_cam,scene_points,720,720)
+frame(rear_cam,scene_points,720,720)
+frame(top_cam,scene_points,1100,620)
 axles=[(key,worldp[groups[key].name][0]) for key,p in parts.items() if p["kind"]=="wheel"]
 physical_base=float(max(x for k,x in axles)-min(x for k,x in axles))
 tracks={k:abs(worldp[k+".near"][1]-worldp[k+".far"][1]) for k,x in axles if k+".far" in worldp}
@@ -585,17 +697,17 @@ report={"geometry_d":{"length":dims[0],"width":dims[1],"height":dims[2],"wheelba
         "width_over_base":float(dims[1])/physical_base if physical_base else None,"layout":design,
         "manual_width_multiplier":manual_width,"hub_reprojection":hub_errors}
 (out/"geometry.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+# Save the canonical editable meshes before export. An exporter may create or triangulate temporary data.
 bpy.ops.object.select_all(action='DESELECT')
+scene.render.filepath="//assembly-view.png"
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(out/"assembly.blend"),compress=True)
 for obj in vehicle.objects:
     obj.select_set(True)
 bpy.context.view_layer.objects.active=root
 bpy.ops.export_scene.gltf(filepath=str(out/"assembly.glb"),export_format='GLB',use_selection=True,
                           export_extras=True,export_apply=True,export_yup=True)
-# Leave the editable source uncluttered when opening it. Curves and bevel modifiers remain live.
 bpy.ops.object.select_all(action='DESELECT')
-scene.render.filepath="//assembly-view.png"
-bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(out/"assembly.blend"))
 if job["render"]:
     bpy.ops.render.render(write_still=True)
     scene.camera=ref_cam
@@ -619,4 +731,7 @@ if job["render"]:
     scene.render.resolution_y=620
     scene.render.filepath=str(out/"top-view.png")
     bpy.ops.render.render(write_still=True)
+    part_pass(out/"part-pass.png")
+
+if job.get("collect_interfaces") and not job["render"]:
     part_pass(out/"part-pass.png")

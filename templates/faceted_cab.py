@@ -1,9 +1,10 @@
 """Build the inferred transverse skin around an actual opening, with replaceable subparts."""
 import math
 from mathutils import Vector
+from apertures import louver, windscreen, octagon as vent_outline
 
 
-def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty, diam):
+def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty, diam, repair, records):
     roles=layout["style"]["source_roles"]
     orientation=1 if rec["design"]["direction"]=="right" else -1
     angle=math.radians(layout["style"]["crease_deg"])
@@ -67,11 +68,12 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
     hole=[(-.64,.27),(-.34,.25),(0,.244),(.34,.25),(.64,.27),(.70,.33),(.75,.40),
           (.71,.53),(.71-corner,.67),(.31,.70),(0,.705),(-.31,.70),(-.71+corner,.67),(-.71,.53),(-.75,.40),(-.70,.33)]
     recess=[(u*.967,.47+(v-.47)*.91) for u,v in hole]
-    ring("Folded ivory fascia",exterior,hole,"ivory",0,-.004,fascia)
+    ring("Folded nose panel",exterior,hole,nose["material"],0,-.004,fascia)
     ring("Intake welt",hole,recess,"steel",-.004,.009,fascia)
-    ring("Intake return walls",recess,recess,"graphite",.009,.069,fascia)
-    mesh("Recessed intake back",[panel_point(u,v,.069) for u,v in recess],
-         [tuple(range(len(recess)))],"graphite",fascia,fix_normals=False)
+    if not repair:
+        ring("Intake return walls",recess,recess,"graphite",.009,.069,fascia)
+        mesh("Recessed intake back",[panel_point(u,v,.069) for u,v in recess],
+             [tuple(range(len(recess)))],"graphite",fascia,fix_normals=False)
 
     def strip(name,stations,mat,parent):
         # Each station is the leading and trailing pair of a folded sheet.
@@ -93,15 +95,24 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
     pitch=layout["style"]["slat_pitch_d"]*diam/height
     count=max(3,min(9,round(.40/pitch)))
     pitch=.39/count
-    for i in range(count):
-        v=.28+(i+.5)*pitch
-        end=aperture_half(v+.014)-.015
-        stations=[]
-        for u in (-end,-.35,0,.35,end):
-            vv=v+.021*abs(u)/end
-            stations.append([panel_point(u,vv,.025),panel_point(u,vv+pitch*.27,.025),
-                             panel_point(u,vv+pitch*.38,.050),panel_point(u,vv+.007,.053)])
-        strip("Intake slat %02d"%(i+1),stations,"steel",louvers)
+    if not repair:
+        for i in range(count):
+            v=.28+(i+.5)*pitch
+            end=aperture_half(v+.014)-.015
+            stations=[]
+            for u in (-end,-.35,0,.35,end):
+                vv=v+.021*abs(u)/end
+                stations.append([panel_point(u,vv,.025),panel_point(u,vv+pitch*.27,.025),
+                                 panel_point(u,vv+pitch*.38,.050),panel_point(u,vv+.007,.053)])
+            strip("Intake slat %02d"%(i+1),stations,"steel",louvers)
+
+    u0,u1=min(u for u,v in recess),max(u for u,v in recess)
+    v0,v1=min(v for u,v in recess),max(v for u,v in recess)
+    normalized=[((u-u0)/(u1-u0),(v-v0)/(v1-v0)) for u,v in recess]
+    at=lambda u,v:panel_point(u0+(u1-u0)*u,v0+(v1-v0)*v,.009)
+    louver("Front intake",at,Vector((orientation,0,0)),normalized,.080,count,mesh,louvers,repair,records,
+           [o.name for o in host.children if o.type=="MESH"],"Air throat behind the leading fascia",
+           legacy=["Recessed intake back","Intake return walls"]+[o.name for o in louvers.children])
 
     for sign in (-1,1):
         suffix="L" if sign<0 else "R"
@@ -111,8 +122,13 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
         uv=[(sign*u,v) for u,v in uv]
         inner=[(sign*.873+(u-sign*.873)*.76,.47+(v-.47)*.88) for u,v in uv]
         ring("Corner lens bezel "+suffix,uv,inner,"bluegray",-.008,-.015,shoulder)
-        mesh("Smoked corner lens "+suffix,[panel_point(u,v,-.014) for u,v in inner],
-             [tuple(range(len(inner)))],"glass",shoulder,fix_normals=False)
+        if repair:
+            from joint_geometry import solid_loops
+            vs,fs=solid_loops([panel_point(u,v,-.014) for u,v in inner],[panel_point(u,v,-.011) for u,v in inner])
+            mesh("Smoked corner lens "+suffix,vs,fs,"glass",shoulder)
+        else:
+            mesh("Smoked corner lens "+suffix,[panel_point(u,v,-.014) for u,v in inner],
+                 [tuple(range(len(inner)))],"glass",shoulder,fix_normals=False)
         stripe_y=sum(v for x,v in points(parts[roles["accent"]]))/len(points(parts[roles["accent"]]))
         v_end=min(.89,max(.73,(stripe_y-top)/height))
         stations=[]
@@ -120,7 +136,7 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
             v=v_end+(1-t)*half_world*diam/height*math.tan(accent)
             stations.append([panel_point(sign*t,v,-.008),panel_point(sign*t,v+.017,-.008),
                              panel_point(sign*t,v+.017,-.001),panel_point(sign*t,v,-.001)])
-        strip("Belt-line return "+suffix,stations,"red",shoulder)
+        strip("Belt-line return "+suffix,stations,parts[roles["accent"]]["material"],shoulder)
 
     bumper=parts[roles["bumper"]]
     set_anchor(bumper)
@@ -138,7 +154,7 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
         p2=envelope(bp,yb)-orientation*diam*(relief+.016)
         stations.append([pos(p1,y,u*bhw),pos(p2,yb,u*bhw),pos(p2-orientation*diam*.10,yb,u*bhw),
                          pos(p1-orientation*diam*.10,y,u*bhw)])
-    strip("Stepped bumper beam",stations,"ivory",bumper_group)
+    strip("Stepped bumper beam",stations,bumper["material"],bumper_group)
 
     blade=parts[roles["blade"]]
     set_anchor(blade)
@@ -171,22 +187,49 @@ def build_front(rec, layout, parts, groups, points, pos, set_anchor, mesh, empty
         # Follow the actual windscreen loft and anchor all seals and wiper arms to its face.
         y=ytop+t*(ybot-ytop)
         corner_weight=max(0,(abs(u)-.44)/.56)
-        x=envelope(gp,y)-orientation*diam*(.050*corner_weight**1.4-offset)
+        # The side outline also contains the cut edge of the pane. Continue the face's rake
+        # into the lower seal rather than wrapping the glass surface around that cut edge.
+        if repair:
+            ya,yb=ytop+.07*(ybot-ytop),ytop+.88*(ybot-ytop)
+            face=envelope(gp,ya)+(envelope(gp,yb)-envelope(gp,ya))*(y-ya)/(yb-ya)
+        else:
+            face=envelope(gp,y)
+        x=face-orientation*diam*(.050*corner_weight**1.4-offset)
         return pos(x,y,u*ghw)
-    for t,name in [(.042,"Upper glazing seal"),(.944,"Lower glazing seal")]:
-        rails=[]
-        for u in (-.985,-.77,-.44,0,.44,.77,.985):
-            rails.append([glazing_point(u,t,.011),glazing_point(u,t+.026,.011),
-                          glazing_point(u,t+.026,-.002),glazing_point(u,t,-.002)])
-        strip(name,rails,"rubber",seals)
-    for sign in (-1,1):
-        rails=[]
-        for u,t in [(sign*.07,.897),(sign*.30,.858),(sign*.52,.788),(sign*.72,.736)]:
-            rails.append([glazing_point(u,t,.014),glazing_point(u,t+.014,.014),glazing_point(u,t+.014,.005),glazing_point(u,t,.005)])
-        strip("Wiper blade "+("L" if sign<0 else "R"),rails,"graphite",seals)
+    carrier=groups.get(glass["parent"])
+    hosts=[o for o in carrier.children if o.type=="MESH"] if carrier else []
+    windscreen(glazing_point,orientation,mesh,groups[glass["id"]],repair,records,hosts,glass["id"]+".body")
+    if repair:
+        # Two supported wipers on the glazing. Each arm reaches a pivot in the lower seal.
+        for sg in (-1,1):
+            tag="L" if sg<0 else "R"
+            path=[(sg*.10,.88),(sg*.30,.84),(sg*.48,.79),(sg*.68,.74)]
+            stations=[]
+            for u,t in path:
+                stations.append([glazing_point(u,t,-.008),glazing_point(u,t+.012,-.008),
+                                 glazing_point(u,t+.012,.001),glazing_point(u,t,.001)])
+            strip("Wiper rubber "+tag,stations,"rubber",seals)
+            stations=[]
+            for u,t,z in [(sg*.68,.983,.003),(sg*.62,.95,.012),(sg*.43,.86,.013),(sg*.37,.83,.001)]:
+                stations.append([glazing_point(u,t,z),glazing_point(u+.011,t,z),
+                                 glazing_point(u+.011,t,z+.006),glazing_point(u,t,z+.006)])
+            strip("Wiper pivot arm "+tag,stations,"graphite",seals)
+    else:
+        for t,name in [(.042,"Upper glazing seal"),(.944,"Lower glazing seal")]:
+            rails=[]
+            for u in (-.985,-.77,-.44,0,.44,.77,.985):
+                rails.append([glazing_point(u,t,.011),glazing_point(u,t+.026,.011),
+                              glazing_point(u,t+.026,-.002),glazing_point(u,t,-.002)])
+            strip(name,rails,"rubber",seals)
+        for sign in (-1,1):
+            rails=[]
+            for u,t in [(sign*.07,.897),(sign*.30,.858),(sign*.52,.788),(sign*.72,.736)]:
+                rails.append([glazing_point(u,t,.014),glazing_point(u,t+.014,.014),glazing_point(u,t+.014,.005),glazing_point(u,t,.005)])
+            strip("Wiper blade "+("L" if sign<0 else "R"),rails,"graphite",seals)
 
 
-def build_service_surfaces(rec, layout, groups, vehicle, mesh, empty):
+
+def build_service_surfaces(rec, layout, groups, vehicle, mesh, empty, repair, records):
     """Seat inferred roof and rear details on evaluated host skins by ray intersection."""
     import bpy
     from mathutils.bvhtree import BVHTree
@@ -223,32 +266,43 @@ def build_service_surfaces(rec, layout, groups, vehicle, mesh, empty):
                 query=Vector(((lo.x-2) if forward>0 else (hi.x+2),lo.y+span.y*u,lo.z+span.z*v))
             hit=bvh.ray_cast(query,-normal)
             return hit[0]+normal*offset if hit[0] is not None else None
-        def solid(name,uv,thickness,material,base_offset=.002):
+        def solid(name,uv,thickness,material,base_offset=.002,support=None):
             back=[surface(u,v,base_offset) for u,v in uv]
-            face=[surface(u,v,base_offset+thickness) for u,v in uv]
+            if repair and support is not None and view=="roof" and all(p is not None for p in back):
+                from joint_geometry import Surface
+                bpy.context.view_layer.update()
+                mounted=Surface(support,deps)
+                back=[mounted.hit(p+normal,-normal,2) for p in back]
+            face=[p+normal*thickness if p is not None else None for p in back]
             if any(q is None for q in back+face):
                 return
             n=len(uv)
             fs=[tuple(reversed(range(n))),tuple(range(n,2*n))]
             fs.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
-            mesh(name,back+face,fs,material,group,bevel=.0015)
+            return mesh(name,back+face,fs,material,group,bevel=.0006 if repair else .0015)
         def octagon(x,y,r,b,c,d):
             return [(x+c,y),(r-c,y),(r,y+d),(r,b-d),(r-c,b),(x+c,b),(x,b-d),(x,y+d)]
         if view=="roof":
             for ix,(l,r) in enumerate(((.28,.56),(.58,.85))):
                 panel=octagon(l,.20,r,.80,.026,.064)
-                solid("Top lid gasket "+str(ix),panel,.016,"rubber")
-                solid("Top formed cover "+str(ix),octagon(l+.008,.215,r-.008,.785,.025,.058),.013,"ivory",.016)
+                gasket=solid("Top lid gasket "+str(ix),panel,.016,"rubber",0 if repair else .002)
+                lid=solid("Top formed cover "+str(ix),octagon(l+.008,.215,r-.008,.785,.025,.058),.013,base.data.materials[0].name,.016,gasket)
                 for v in (.28,.72):
-                    solid("Cover raised crease",octagon(l+.031,v,r-.029,v+.015,.006,.004),.006,"alloy",.029)
+                    solid("Cover raised crease",octagon(l+.031,v,r-.029,v+.015,.006,.004),.006,"alloy",.029,lid)
             for v in (.36,.44,.52,.60):
-                solid("Roof vent lip",octagon(.19,v,.249,v+.023,.008,.007),.010,"graphite",.008)
+                solid("Roof vent lip",octagon(.19,v,.249,v+.023,.008,.007),.010,"graphite",0 if repair else .008)
         else:
             panel=octagon(.13,.23,.87,.80,.10,.13)
-            solid("Rear cassette flange",panel,.022,"steel")
-            solid("Rear cassette recess",octagon(.17,.27,.83,.76,.09,.12),.010,"graphite",.022)
             n=max(4,min(10,round(.4*span.z/pitch)))
-            for i in range(n):
-                v=.32+.36*(i+.5)/n
-                side=.22+(.45-abs(v-.52))*.06
-                solid("Rear return slat %02d"%(i+1),octagon(side,v,1-side,v+.021,.017,.004),.013,"bluegray",.032)
+            if not repair:
+                solid("Rear cassette flange",panel,.022,"steel")
+                solid("Rear cassette recess",octagon(.17,.27,.83,.76,.09,.12),.010,"graphite",.022)
+                n=max(4,min(10,round(.4*span.z/pitch)))
+                for i in range(n):
+                    v=.32+.36*(i+.5)/n
+                    side=.22+(.45-abs(v-.52))*.06
+                    solid("Rear return slat %02d"%(i+1),octagon(side,v,1-side,v+.021,.017,.004),.013,"bluegray",.032)
+            at=lambda u,v:surface(.13+.74*u,.23+.57*v,0)
+            louver("Rear cassette",at,normal,vent_outline(.12,.18),min(.085,span.x*.3),n,mesh,group,repair,
+                   records,[base.name],"Recessed rear service grille inferred from the side vent",cutters=[base],
+                   legacy=[o.name for o in group.children],metal="bluegray")

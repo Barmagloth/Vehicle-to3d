@@ -1,14 +1,6 @@
 """Dimensionless layout constraints and reusable measurements of side-view motifs."""
 import math
-from statistics import median
 from recipe import points_px, wheel_frame
-
-SOURCES = {
-    "circuit": "https://www.man.eu/ntg_media/media/content_medien/doc/bw_master/truck_forum_1/br_MAN_Oldtimer_Booklet_de_Mai2018_screen.pdf",
-    "rally_width": "https://www.hino-global.com/corp/dakar/history_racereport/pdf/racereports2016_e.pdf",
-    "rally_track": "https://tarantas.news/posts/id24529-qxcgvravdv6wsmzgaqrr",
-}
-
 
 def coord_pair(p, rec, w, h):
     return tuple(p) if rec["coord_space"]=="pixels" else (p[0]*w/1000,p[1]*h/1000)
@@ -28,9 +20,10 @@ def layout(rec, w, h):
     base=(max(x)-min(x))/diam
     result={"family":design.get("family","unclassified"),"base_d":base,"body_scale":1.0,
             "wheel_depths":{},"camera":None,"style":{}}
-    if sum(p["mirror"] for p in wheels)>=2 and base>.5 and design.get("family")=="cabover_competition" and design.get("cab") in parts:
+    priors=design.get("width_priors",[])
+    if priors and sum(p["mirror"] for p in wheels)>=2 and base>0:
         # W/B = T/B + w/B at the outermost axle. Each observation is a soft prior.
-        # MAN reports W/overall length. Convert with the length/base of this drawing.
+        # Convert every supplied observation to track/base on this particular drawing.
         lengths=[pnt[0] for p in parts.values() for pnt in points_px(p,rec,w,h)]
         for p in wheels:
             q=points_px(p,rec,w,h)
@@ -38,19 +31,25 @@ def layout(rec, w, h):
         length_over_base=(max(lengths)-min(lengths))/(diam*base)
         tyre_widths=[p["depth"][1]-p["depth"][0] for p in wheels]
         widest=max(tyre_widths)*1.02
-        targets=[("rally track / base",2155/4250,.050),
-                 ("rally width / base minus tyre",median([2500/3890,2500/3970])-widest/base,.085),
-                 ("circuit width / length adapted to this side view",2550/5700*length_over_base-widest/base,.060)]
+        targets=[]
+        for item in priors:
+            value=item["ratio"]
+            if item["metric"]=="width_to_length": value*=length_over_base
+            if item["metric"]!="track_to_base": value-=widest/base
+            if value<=0: raise ValueError("Width prior is narrower than the tyre: "+item["label"])
+            targets.append((item["label"],value,item["tolerance"]))
         track_ratio=sum(value/spread**2 for _,value,spread in targets)/sum(1/spread**2 for _,_,spread in targets)
         track=track_ratio*base
         for p,tread in zip(wheels,tyre_widths):
             result["wheel_depths"][p["id"]]=[-(track+tread)/2,-(track-tread)/2]
         front_i=(x.index(max(x)) if design.get("direction","right")=="right" else x.index(min(x)))
         cab_target=.98*(track+tyre_widths[front_i]*1.02)
-        result.update(body_scale=cab_target/max(component_span(parts[design["cab"]]),.05),
+        if design.get("cab") in parts:
+            result["body_scale"]=cab_target/max(component_span(parts[design["cab"]]),.05)
+        result.update(
                       track_d=track, track_base_ratio=track_ratio,
                       wheel_envelope_d=track+widest, wheel_envelope_base_ratio=(track+widest)/base,
-                      targets=[dict(label=k,ratio=v,design_tolerance=s) for k,v,s in targets],sources=SOURCES)
+                      targets=[dict(label=k,ratio=v,design_tolerance=s) for k,v,s in targets],sources=[v["source"] for v in priors])
     cam=design.get("camera")
     if cam:
         ref=parts[rec["reference_wheel"]]
@@ -58,7 +57,7 @@ def layout(rec, w, h):
         recess=ref.get("hub_recess",.16)
         result["camera"]={"principal_px":coord_pair(cam["principal"],rec,w,h),"distance_d":cam["distance_d"],
                           "plane_y":d0+(d1-d0)*recess}
-    if design.get("front"):
+    if design.get("skin_template")=="faceted_cab":
         roles=design["front"]
         q=lambda r: points_px(parts[roles[r]],rec,w,h)
         crease=q("crease")

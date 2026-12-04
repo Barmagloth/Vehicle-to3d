@@ -169,7 +169,11 @@
       "material": "graphite",
       "size": 0.012,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.023
+      }
     },
     {
       "id": "rear_axle",
@@ -198,7 +202,19 @@
       "size": 0,
       "mirror": true,
       "evidence": "seen",
-      "hub_recess": 0.62
+      "hub_recess": 0.62,
+      "wheel_spec": {
+        "mount": "bolted_cartridge",
+        "brake": "drum",
+        "tyre": "circumferential",
+        "bolt_count": 6,
+        "openings": 4,
+        "opening_fraction": 0.5416666666666666,
+        "opening_phase": 0.125,
+        "trim_material": "oxide",
+        "basis": "assumed",
+        "reason": "The visible dish and openings guide the rim. The stud count, cartridge and enclosed drum are reconstruction hypotheses."
+      }
     },
     {
       "id": "front_axle",
@@ -227,7 +243,19 @@
       "size": 0,
       "mirror": true,
       "evidence": "seen",
-      "hub_recess": 0.2
+      "hub_recess": 0.2,
+      "wheel_spec": {
+        "mount": "bolted_cartridge",
+        "brake": "drum",
+        "tyre": "circumferential",
+        "bolt_count": 8,
+        "openings": 12,
+        "opening_fraction": 0.375,
+        "opening_phase": 0.25,
+        "trim_material": "red",
+        "basis": "assumed",
+        "reason": "The visible dish and openings guide the rim. The stud count, cartridge and enclosed drum are reconstruction hypotheses."
+      }
     },
     {
       "id": "module_seal",
@@ -279,7 +307,11 @@
       "material": "graphite",
       "size": 0.012,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "perimeter_band",
+        "wall_d": 0.018
+      }
     },
     {
       "id": "rear_housing",
@@ -359,7 +391,11 @@
       "material": "ivory",
       "size": 0.022,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.022
+      }
     },
     {
       "id": "housing_cap",
@@ -1247,7 +1283,11 @@
       "material": "graphite",
       "size": 0.022,
       "mirror": false,
-      "evidence": "assumed"
+      "evidence": "assumed",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.02
+      }
     },
     {
       "id": "cab_rear_post",
@@ -1531,7 +1571,8 @@
       "material": "graphite",
       "size": 0.005,
       "mirror": true,
-      "evidence": "seen"
+      "evidence": "seen",
+      "feature": "bonded_glass_strip"
     },
     {
       "id": "windscreen",
@@ -1567,7 +1608,51 @@
       "material": "glass",
       "size": 0.008,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "sections": [
+        [
+          0,
+          1,
+          0.97,
+          -0.05,
+          -0.007
+        ],
+        [
+          0.12,
+          1,
+          0.994,
+          -0.018,
+          0
+        ],
+        [
+          0.28,
+          1,
+          1,
+          0,
+          0.004
+        ],
+        [
+          0.72,
+          1,
+          1,
+          0,
+          0.004
+        ],
+        [
+          0.88,
+          1,
+          0.994,
+          -0.018,
+          0
+        ],
+        [
+          1,
+          1,
+          0.97,
+          -0.05,
+          -0.007
+        ]
+      ]
     },
     {
       "id": "front_post",
@@ -1730,7 +1815,11 @@
           -0.02,
           -0.005
         ]
-      ]
+      ],
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.016
+      }
     },
     {
       "id": "roof_lip",
@@ -1994,7 +2083,51 @@
       "material": "graphite",
       "size": 0.004,
       "mirror": true,
-      "evidence": "seen"
+      "evidence": "seen",
+      "sections": [
+        [
+          0,
+          1,
+          0.93,
+          -0.018,
+          0
+        ],
+        [
+          0.12,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0.35,
+          1,
+          0.75,
+          -0.055,
+          0.013
+        ],
+        [
+          0.65,
+          1,
+          0.75,
+          -0.055,
+          0.013
+        ],
+        [
+          0.88,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0.93,
+          -0.018,
+          0
+        ]
+      ]
     },
     {
       "id": "front_step",
@@ -2162,7 +2295,11 @@
       "material": "ivory",
       "size": 0.025,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.02
+      }
     },
     {
       "id": "pod_slot",
@@ -2510,7 +2647,11 @@
       "material": "graphite",
       "size": 0.026,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.018
+      }
     },
     {
       "id": "skull",
@@ -4158,7 +4299,11 @@
           0.05,
           0
         ]
-      ]
+      ],
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.018
+      }
     },
     {
       "id": "middle_belly",
@@ -4230,7 +4375,11 @@
       "label": "Нижняя масса центрального агрегата видна за трубами; внутри задан нейтральный объём.",
       "size": 0.016,
       "mirror": false,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.021
+      }
     },
     {
       "id": "overhang_pocket",
@@ -4282,7 +4431,11 @@
       "material": "graphite",
       "size": 0.009,
       "mirror": true,
-      "evidence": "seen"
+      "evidence": "seen",
+      "construction": {
+        "form": "closed_shell",
+        "wall_d": 0.013
+      }
     },
     {
       "id": "outer_corner_cap",
@@ -4633,6 +4786,1183 @@
       "rear": "back_plant",
       "grille": "housing_grille",
       "loop": "service_loop"
+    },
+    "skin_template": "faceted_cab",
+    "width_priors": [
+      {
+        "metric": "track_to_base",
+        "ratio": 0.5070588235294118,
+        "tolerance": 0.05,
+        "label": "rally track / base",
+        "source": "https://tarantas.news/posts/id24529-qxcgvravdv6wsmzgaqrr"
+      },
+      {
+        "metric": "width_to_base",
+        "ratio": 0.6361982218826288,
+        "tolerance": 0.085,
+        "label": "rally width / base minus tyre",
+        "source": "https://www.hino-global.com/corp/dakar/history_racereport/pdf/racereports2016_e.pdf"
+      },
+      {
+        "metric": "width_to_length",
+        "ratio": 0.4473684210526316,
+        "tolerance": 0.06,
+        "label": "circuit width / length adapted to this side view",
+        "source": "https://www.man.eu/ntg_media/media/content_medien/doc/bw_master/truck_forum_1/br_MAN_Oldtimer_Booklet_de_Mai2018_screen.pdf"
+      }
+    ]
+  },
+  "interfaces": [
+    {
+      "kind": "glazing",
+      "part": "side_window",
+      "host": "window_rubber",
+      "carrier": "cab_under",
+      "basis": "both",
+      "reason": "Видимый тёмный периметр удерживает боковое стекло; за стеклом требуется объём кабины.",
+      "surround_material": "ivory"
+    },
+    {
+      "kind": "louver",
+      "part": "housing_grille",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "На борту видны щели; торцы ламелей нуждаются в кассете и свободном горле."
+    },
+    {
+      "kind": "louver",
+      "part": "nose_vent",
+      "host": "cab_nose",
+      "basis": "both",
+      "reason": "Узкая носовая вставка интерпретирована как воздушная решётка."
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "rear_axle",
+      "host": "aft_bogie_cover",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "rear_axle",
+      "host": "rear_shadow_module",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "rear_axle",
+      "host": "frame",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "front_axle",
+      "host": "wheelhouse_lip",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "front_axle",
+      "host": "wheelhouse_inner",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "front_axle",
+      "host": "cab_under",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "front_axle",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "front_axle",
+      "host": "frame",
+      "basis": "function",
+      "reason": "Неподвижная оболочка должна освобождать объём вращения шины при прямом положении колеса.",
+      "min_d": 0.006
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "aft_bogie_cover",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "rear_shadow_module",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "middle_belly",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "central_case",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "wheelhouse_inner",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "cab_mount",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "frame",
+      "host": "support",
+      "basis": "function",
+      "reason": "Лонжерон сохраняет сечение; прилегающая деталь получает выборку по его проходу."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_housing",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "За наружным кожухом тёмная подложка заканчивается на его посадочной поверхности."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cassette_lower",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Силовая кассета входит в вырез нижней части уплотнительной оболочки."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_cap",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Под крышкой формируется опорный уступ корпуса и уплотнения."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_cap",
+      "host": "rear_housing",
+      "basis": "function",
+      "reason": "Под крышкой формируется опорный уступ корпуса и уплотнения."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_crossmember",
+      "host": "aft_bogie_cover",
+      "basis": "function",
+      "reason": "Поперечина шасси проходит через проём в закрывающем её кожухе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_shadow_module",
+      "host": "aft_bogie_cover",
+      "basis": "function",
+      "reason": "Наблюдаемая часть закрытого агрегата занимает собственный объём под внешней защитой."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "central_case",
+      "host": "middle_belly",
+      "basis": "function",
+      "reason": "Корпус агрегата и смежная боковая облицовка разделены его посадочной поверхностью."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "central_case",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Корпус агрегата и смежная боковая облицовка разделены его посадочной поверхностью."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "belly",
+      "host": "middle_belly",
+      "basis": "function",
+      "reason": "Стыкующиеся секции нижней защиты заканчиваются на общей границе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "lower_bridge",
+      "host": "belly",
+      "basis": "function",
+      "reason": "Внутренний поперечный мост имеет проход в нижней облицовке."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "lower_bridge",
+      "host": "middle_belly",
+      "basis": "function",
+      "reason": "Внутренний поперечный мост имеет проход в нижней облицовке."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_pedestal_front",
+      "host": "central_case",
+      "basis": "function",
+      "reason": "Опора остаётся непрерывной до посадочного гнезда в корпусе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_pedestal_front",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Опора остаётся непрерывной до посадочного гнезда в корпусе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_pedestal_front",
+      "host": "rear_housing",
+      "basis": "function",
+      "reason": "Опора остаётся непрерывной до посадочного гнезда в корпусе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "housing_pedestal",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Край опорной трубы входит в гнездо кассеты."
+    },
+    {
+      "kind": "clearance",
+      "part": "housing_pedestal",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Труба опирается на нижнюю кассету. Между трубой и полосой наружного уплотнения сохраняется просвет.",
+      "min_d": 0.001
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "round_cover",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Для круглой крышки оставлена ниша в тёмной оболочке."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "support",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Подложка облегает кронштейн, видимый под основным корпусом."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_link",
+      "host": "rear_crossmember",
+      "basis": "function",
+      "reason": "Ответное гнездо фиксирует торец видимой задней тяги."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_axle",
+      "host": "frame",
+      "basis": "function",
+      "reason": "В лонжероне выполнено седло под неподвижный корпус оси; подвижная часть колеса сохраняет свободу вращения."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cab_rear_post",
+      "host": "cab_under",
+      "basis": "function",
+      "reason": "Носитель облицовки и кромка крыши имеют посадочную поверхность для наружной стойки."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cab_rear_post",
+      "host": "roof",
+      "basis": "function",
+      "reason": "Носитель облицовки и кромка крыши имеют посадочную поверхность для наружной стойки."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "roof",
+      "host": "cab_under",
+      "basis": "function",
+      "reason": "Крыша садится на уступ внутренней оболочки по видимой границе."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cab_mount",
+      "host": "wheelhouse_inner",
+      "basis": "function",
+      "reason": "Опора кабины проходит через выборку внутреннего подкрылка."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "lower_bumper_carrier",
+      "host": "wheelhouse_inner",
+      "basis": "function",
+      "reason": "Проход поперечины задан в нижних кожухах."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "lower_bumper_carrier",
+      "host": "splitter_back",
+      "basis": "function",
+      "reason": "Проход поперечины задан в нижних кожухах."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "diagonal_cheek",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "У литой наружной щеки собственное посадочное место в основе ступени."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "diagonal_cheek",
+      "host": "bumper",
+      "basis": "function",
+      "reason": "У литой наружной щеки собственное посадочное место в основе ступени."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "bumper",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "Тёмная подложка заканчивается у посадочной границы бампера."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "front_step",
+      "host": "foot_end",
+      "basis": "function",
+      "reason": "Торцевая оболочка ступени надевается на торец площадки."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "sill_edge",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Под накладкой порога оставлено выборное посадочное место."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cab_nose",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Стык дверной и носовой панелей выполняется по границе носовой панели."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "wheelhouse_lip",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Уплотнительная кромка арки входит в уступ наружной панели."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "window_rubber",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Нижняя кромка стекольного уплотнения входит в посадку по верху двери."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "side_window",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Кромка стекла имеет свободную посадку в уплотнении у поясной линии двери."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "windscreen",
+      "host": "cab_nose",
+      "basis": "function",
+      "reason": "Пояс под лобовым стеклом подрезается по посадке нижнего края."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "outer_corner_cap",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "Видимая торцевая крышка занимает отдельную посадку в основе бампера."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "corner_insert",
+      "host": "outer_corner_cap",
+      "basis": "function",
+      "reason": "Цветная вставка занимает выемку наружной крышки."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "cheek_boss",
+      "host": "front_step",
+      "basis": "function",
+      "reason": "Гнездо круглого крепления образовано в боковине ступени."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "rear_pod_foot",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Опора бокового блока входит в выборку нижней части обшивки."
+    },
+    {
+      "kind": "surface_mark",
+      "part": "door_stripe",
+      "host": "door_lower",
+      "basis": "both",
+      "reason": "Положение следует видимому элементу; монтажная поверхность определяется по сетке панели.",
+      "max_move_d": 0.09
+    },
+    {
+      "kind": "recess_insert",
+      "part": "top_recess",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "Положение следует видимому элементу; монтажная поверхность определяется по сетке панели.",
+      "max_move_d": 0.09
+    },
+    {
+      "kind": "tube_port",
+      "part": "service_loop",
+      "host": "back_plant",
+      "end": "both",
+      "max_move_d": 0.21,
+      "basis": "function",
+      "reason": "Торец видимой линии подведён к поверхности ближайшего предполагаемого узла; точное устройство штуцера неизвестно."
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_b",
+      "host": "cassette_lower",
+      "end": "start",
+      "max_move_d": 0.21,
+      "basis": "function",
+      "reason": "Торец видимой линии подведён к поверхности ближайшего предполагаемого узла; точное устройство штуцера неизвестно."
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_b",
+      "host": "saddle",
+      "end": "end",
+      "max_move_d": 0.21,
+      "basis": "function",
+      "reason": "Торец видимой линии подведён к поверхности ближайшего предполагаемого узла; точное устройство штуцера неизвестно."
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_c",
+      "host": "saddle",
+      "end": "start",
+      "max_move_d": 0.21,
+      "basis": "function",
+      "reason": "Торец видимой линии подведён к поверхности ближайшего предполагаемого узла; точное устройство штуцера неизвестно."
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_c",
+      "host": "saddle",
+      "end": "end",
+      "max_move_d": 0.21,
+      "basis": "function",
+      "reason": "Торец видимой линии подведён к поверхности ближайшего предполагаемого узла; точное устройство штуцера неизвестно."
+    },
+    {
+      "kind": "surface_mark",
+      "part": "cover_seam",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "Видимый шов следует профилю кожуха."
+    },
+    {
+      "kind": "surface_mount",
+      "part": "housing_handle",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "Выступ панели имеет площадку на наружной стороне кожуха."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "round_center",
+      "host": "round_cover",
+      "basis": "both",
+      "reason": "Центральная вставка входит в круглую крышку."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "door_handle",
+      "host": "door_lower",
+      "basis": "both",
+      "reason": "Видимый тёмный карман ручки утоплен в дверную панель."
+    },
+    {
+      "kind": "surface_mount",
+      "part": "door_marker",
+      "host": "door_lower",
+      "basis": "both",
+      "reason": "Красный маркер опирается на наружную панель двери."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "pod_slot",
+      "host": "side_pod",
+      "basis": "both",
+      "reason": "Длинная тёмная выемка на борту видна ниже корпуса."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "pod_top_slot",
+      "host": "side_pod",
+      "basis": "both",
+      "reason": "Верхняя тёмная выемка входит в стенку бокового блока."
+    },
+    {
+      "kind": "surface_mount",
+      "part": "service_frame",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "Окантовка круглого элемента закреплена на стенке корпуса."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "service_insert",
+      "host": "service_frame",
+      "basis": "both",
+      "reason": "Внутренняя вставка сидит в круглой окантовке.",
+      "recess_d": 0.0026
+    },
+    {
+      "kind": "recess_insert",
+      "part": "service_lens",
+      "host": "service_insert",
+      "basis": "both",
+      "reason": "Линза имеет опорный уступ по периметру.",
+      "recess_d": 0.0007
+    },
+    {
+      "kind": "surface_mount",
+      "part": "latch_plate",
+      "host": "rear_housing",
+      "basis": "both",
+      "reason": "Пластина замка закреплена на корпусе."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "latch_inner",
+      "host": "latch_plate",
+      "basis": "both",
+      "reason": "Сердцевина замка утоплена в ответную пластину."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "cheek_boss_inset",
+      "host": "cheek_boss",
+      "basis": "both",
+      "reason": "Ответный торец входит в круглый прилив."
+    },
+    {
+      "kind": "recess_insert",
+      "part": "foot_end_inset",
+      "host": "foot_end",
+      "basis": "both",
+      "reason": "Тёмная вставка лежит в кармане торцевой крышки."
+    },
+    {
+      "kind": "surface_mount",
+      "part": "door_swage",
+      "host": "door_lower",
+      "basis": "both",
+      "reason": "Боковой рельеф прилегает к поверхности двери."
+    },
+    {
+      "kind": "seat",
+      "part": "red_seal",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Красная полоса занимает кромку вертикального шва."
+    },
+    {
+      "kind": "seat",
+      "part": "window_divider",
+      "host": "side_window",
+      "basis": "function",
+      "reason": "Видимая линия остаётся в контакте с боковым стеклом."
+    },
+    {
+      "kind": "edging",
+      "part": "roof_lip",
+      "host": "roof",
+      "basis": "both",
+      "reason": "Тёмная окантовка повторяет край козырька между концами."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "splitter",
+      "host": "front_step",
+      "basis": "function",
+      "reason": "Торец ступени стыкуется с кромкой нижнего щитка."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "front_post",
+      "host": "cab_nose",
+      "basis": "function",
+      "reason": "Нижний торец стойки входит в верхнюю кромку носовой панели."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "step_bracket",
+      "host": "bumper",
+      "basis": "function",
+      "reason": "Опора ступени имеет посадочное место в бампере."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "axle_carrier",
+      "host": "central_case",
+      "basis": "function",
+      "reason": "Боковой держатель занимает гнездо в центральной отливке."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "saddle",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Кронштейн садится на уступ корпуса нижней кассеты."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "central_case",
+      "host": "saddle",
+      "basis": "function",
+      "reason": "Кронштейн охватывает отливку в точке крепления."
+    },
+    {
+      "kind": "tube_port",
+      "part": "rear_lower_loop",
+      "host": "back_plant",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "rear_lower_loop",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_a",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "hose_a",
+      "host": "saddle",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "bottom_tube",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "bottom_tube",
+      "host": "lower_bridge",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "diagonal_chassis",
+      "host": "belly",
+      "basis": "function",
+      "reason": "Нижний конец раскоса опирается на продольную нижнюю панель под его контуром. Узел скрыт в боковой проекции.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "diagonal_chassis",
+      "host": "central_case",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "cable_low",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "cable_low",
+      "host": "central_case",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "front_brace",
+      "host": "lower_bridge",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "front_brace",
+      "host": "cab_mount",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "center_conduit",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "center_conduit",
+      "host": "axle_carrier",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "bumper_link",
+      "host": "bumper",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "start",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "tube_port",
+      "part": "bumper_link",
+      "host": "front_step",
+      "basis": "function",
+      "reason": "Конец трубчатого элемента должен иметь опору; место присоединения реконструировано по компоновке.",
+      "end": "end",
+      "max_move_d": 0.2
+    },
+    {
+      "kind": "relief_fit",
+      "part": "central_case",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Нижняя кассета огибает выступающий корпус центрального агрегата."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper",
+      "host": "bumper",
+      "basis": "function",
+      "reason": "Боковые щеки стыкуются с поперечиной бампера по фасонному торцу.",
+      "part_meshes": [
+        "bumper.body",
+        "bumper.opposite"
+      ],
+      "host_meshes": [
+        "Stepped bumper beam"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "Внутренняя облицовка уступает место поперечине.",
+      "part_meshes": [
+        "Stepped bumper beam"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper",
+      "host": "diagonal_cheek",
+      "basis": "function",
+      "reason": "Контур щёк должен обходить силовую поперечину.",
+      "part_meshes": [
+        "Stepped bumper beam"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper_link",
+      "host": "diagonal_cheek",
+      "basis": "function",
+      "reason": "Тяга подходит к бамперу в выемке под боковой щекой."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "window_rubber",
+      "host": "door_lower",
+      "basis": "function",
+      "reason": "Обечайка удерживает кромку боковой обшивки у окна.",
+      "part_meshes": [
+        "window_rubber.*.carrier"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "cab_rear_post",
+      "host": "cab_mount",
+      "basis": "function",
+      "reason": "Стойка входит в посадочный уступ на кронштейне."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper_link",
+      "host": "bumper",
+      "basis": "function",
+      "reason": "Проушина тяги подходит к поперечине бампера.",
+      "host_meshes": [
+        "Stepped bumper beam"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "back_plant",
+      "host": "back_plant",
+      "basis": "function",
+      "reason": "Отбортовка задней кассеты занимает проём в корпусе.",
+      "part_meshes": [
+        "Rear cassette.return"
+      ],
+      "host_meshes": [
+        "back_plant.body"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "windscreen",
+      "host": "cab_nose",
+      "basis": "function",
+      "reason": "Для кромки ветрового уплотнителя оставлена посадка в панели носа.",
+      "part_meshes": [
+        "Windscreen seal channel"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "front_brace",
+      "host": "belly",
+      "basis": "function",
+      "reason": "На проходе раскоса в нижней панели остаётся фасонная выемка."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "central_case",
+      "host": "belly",
+      "basis": "function",
+      "reason": "Нижний щиток повторяет габарит картера."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "wheelhouse_lip",
+      "host": "sill_edge",
+      "basis": "function",
+      "reason": "Конец порога подрезан по металлической кромке колёсной ниши."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "red_seal",
+      "host": "housing_cap",
+      "basis": "function",
+      "reason": "Кромка крышки оставляет место для межсекционного уплотнения."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "red_seal",
+      "host": "roof",
+      "basis": "function",
+      "reason": "Кромка крыши оставляет место для межсекционного уплотнения."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "outer_corner_cap",
+      "host": "diagonal_cheek",
+      "basis": "function",
+      "reason": "Накладка угла входит в уступ на наружной щеке."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "splitter",
+      "host": "splitter",
+      "basis": "function",
+      "reason": "Боковины щитка примыкают к поперечной панели по линии гиба.",
+      "part_meshes": [
+        "splitter.body",
+        "splitter.opposite"
+      ],
+      "host_meshes": [
+        "Swept lower blade"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "axle_carrier",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Боковой кожух обходит корпус опоры оси."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "door_marker",
+      "host": "door_swage",
+      "basis": "function",
+      "reason": "В боковой выштамповке оставлена посадка для фонаря."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "rear_crossmember",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Боковая обшивка огибает поперечину шасси."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "support",
+      "host": "rear_housing",
+      "basis": "function",
+      "reason": "Опора подходит к корпусу по выборке под её верхним концом."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "cassette_lower",
+      "host": "rear_housing",
+      "basis": "function",
+      "reason": "Кромка верхнего корпуса уступает место нижней кассете."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "bumper_link",
+      "host": "foot_end",
+      "basis": "function",
+      "reason": "Облицовка ступени обходит тягу."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "front_post",
+      "host": "roof",
+      "basis": "function",
+      "reason": "Боковые стойки подходят к фальцу крыши."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "belly",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Наружная боковая панель огибает нижний кожух."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "housing_cap",
+      "host": "roof",
+      "basis": "function",
+      "reason": "Два съёмных кожуха смыкаются кромками вдоль межсекционного шва."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "round_cover",
+      "host": "cassette_lower",
+      "basis": "function",
+      "reason": "Боковая стенка кассеты подрезана под круглый сервисный люк."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "cab_nose",
+      "host": "cab_nose",
+      "basis": "function",
+      "reason": "Лобовая панель и её боковые возвраты сходятся кромками.",
+      "part_meshes": [
+        "Folded nose panel"
+      ],
+      "host_meshes": [
+        "cab_nose.body",
+        "cab_nose.opposite"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "foot_end",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "Внутренняя ниша под передком обходит боковину ступени."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "foot_end",
+      "host": "diagonal_cheek",
+      "basis": "function",
+      "reason": "Выборка под торец ступени продолжается в боковой щеке."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "rear_link",
+      "host": "side_pod",
+      "basis": "function",
+      "reason": "Силовая тяга проходит у внутреннего края наружного кожуха."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "belly",
+      "host": "aft_bogie_cover",
+      "basis": "function",
+      "reason": "Нижняя облицовка задней тележки подходит к щиту днища."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "foot_end_inset",
+      "host": "front_step",
+      "basis": "function",
+      "reason": "Край ступени обходит утопленную накладку."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "step_bracket",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "За торцом ступени оставлена выборка под кронштейн."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "windscreen",
+      "host": "front_post",
+      "basis": "function",
+      "reason": "Уплотнитель ветрового стекла входит в посадку на стойках.",
+      "part_meshes": [
+        "Windscreen seal channel"
+      ]
+    },
+    {
+      "kind": "relief_fit",
+      "part": "front_step",
+      "host": "overhang_pocket",
+      "basis": "function",
+      "reason": "Задняя стенка ступени сидит у борта ниши."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "front_brace",
+      "host": "support",
+      "basis": "function",
+      "reason": "Кромка опоры огибает косой раскос."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "roof_lip",
+      "host": "front_post",
+      "basis": "function",
+      "reason": "Торец стойки подходит к мягкой кромке крыши."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "housing_cap",
+      "host": "housing_cap",
+      "part_meshes": [
+        "housing_cap.body"
+      ],
+      "host_meshes": [
+        "Top lid gasket *"
+      ],
+      "basis": "function",
+      "reason": "Нижняя сторона прокладки повторяет неплоскую поверхность крышки."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "frame",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Нижний возврат облицовки заканчивается перед силовым лонжероном."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "hose_a",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "На кромке оболочки предусмотрен проход для подведённого шланга."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "hose_b",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "На кромке оболочки предусмотрен проход для подведённого шланга."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "saddle",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Кронштейн крепится у кромки кожуха через посадочный вырез."
+    },
+    {
+      "kind": "relief_fit",
+      "part": "cab_under",
+      "host": "module_seal",
+      "basis": "function",
+      "reason": "Межсекционная облицовка заднего модуля заканчивается у подложки кабины."
     }
-  }
+  ]
 }

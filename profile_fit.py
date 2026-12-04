@@ -56,18 +56,25 @@ def zones(rec,w,h):
             for k,(l,t,r,b) in boxes.items() if min(w,r)-max(0,l)>4 and min(h,b)-max(0,t)>4}
 
 
-def auto_runs(rec,w,h,d):
+def auto_runs(rec,w,h,d,grey):
     runs=[]
     for p in rec["parts"]:
-        if p["kind"]!="shell" or p["material"] not in ("ivory","light"):
+        if p["kind"]!="shell":
             continue
         xy=points_px(p,rec,w,h)
         cy=np.mean([q[1] for q in xy])
         for i,(a,b) in enumerate(zip(xy,xy[1:]+xy[:1])):
             if abs(b[0]-a[0])<.20*d or abs(b[1]-a[1])>1.5*abs(b[0]-a[0]):
                 continue
+            xx=np.linspace(a[0],b[0],9).round().astype(int).clip(0,w-1)
+            yy=np.linspace(a[1],b[1],9).round().astype(int).clip(0,h-1)
+            diff=np.median(grey[(yy-3).clip(0,h-1),xx]-grey[(yy+3).clip(0,h-1),xx])
+            if abs(diff)<12: continue
+            inside_above=(a[1]+b[1])/2>cy
+            bright_inside=(diff>0)==inside_above
+            polarity=("light" if bright_inside else "dark")+("_above" if inside_above else "_below")
             runs.append({"id":p["id"]+"_edge_"+str(i),"part":p["id"],"indices":[i,(i+1)%len(xy)],
-                         "polarity":"light_above" if (a[1]+b[1])/2>cy else "light_below","radius_d":.035})
+                         "polarity":polarity,"radius_d":.035})
     return runs[:32]
 
 
@@ -76,9 +83,9 @@ def reference_traces(image,rec):
     _,_,diam=wheel_frame(rec,w,h)
     by_id={p["id"]:p for p in rec["parts"]}
     entries=rec.get("design",{}).get("edge_runs")
-    if entries is None:
-        entries=auto_runs(rec,w,h,diam)
     grey=nd.gaussian_filter(np.asarray(image.convert("L"),dtype=float),1.25)
+    if entries is None:
+        entries=auto_runs(rec,w,h,diam,grey)
     rgb=np.asarray(image.convert("RGB"),dtype=float)
     bg=np.median(np.vstack([c.reshape(-1,3) for c in (rgb[:10,:10],rgb[:10,-10:],rgb[-10:,-10:],rgb[-10:,:10])]),axis=0)
     foreground_signal=nd.gaussian_filter(np.max(np.abs(rgb-bg),axis=2),1.25)
@@ -134,7 +141,8 @@ def reference_traces(image,rec):
 def data_pass(path):
     with Image.open(path) as im:
         rgba=np.asarray(im.convert("RGBA"))
-    return rgba[:,:,3]>127,rgba[:,:,1]
+    identifiers=rgba[:,:,1].astype(np.uint16) | (rgba[:,:,2].astype(np.uint16)<<8)
+    return rgba[:,:,3]>127,identifiers
 
 
 def trace_fit(ids,partnum,t):

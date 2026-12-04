@@ -7,6 +7,9 @@ import urllib.error
 import urllib.request
 from statistics import median
 
+from interface_rules import INTERFACES_SCHEMA, relations
+from wheel_spec import resolve as resolve_wheel, schema as wheel_schema
+
 
 KINDS = ("wheel", "shell", "tube", "grille", "decal")
 MATERIALS = ("ivory", "light", "graphite", "rubber", "steel", "alloy", "bluegray",
@@ -16,7 +19,7 @@ PART_FIELDS = {
     "id": {"type": "string"}, "parent": {"type": "string"}, "label": {"type": "string"},
     "kind": {"type": "string", "enum": list(KINDS)},
     "points": {"type": "array", "items": PAIR, "minItems": 2, "maxItems": 64},
-    "depth": PAIR, "material": {"type": "string", "enum": list(MATERIALS)},
+    "depth": PAIR, "material": {"type": "string"},
     "size": {"type": "number", "minimum": 0, "maximum": 0.3},
     "mirror": {"type": "boolean"}, "evidence": {"type": "string", "enum": ["seen", "assumed"]},
 }
@@ -24,7 +27,11 @@ FRONT_ROLES = ("nose","bumper","blade","glass","accent","crease","vent")
 FRONT_SCHEMA = {"type":"object","properties":{r:{"type":"string"} for r in FRONT_ROLES},
                 "required":list(FRONT_ROLES),"additionalProperties":False}
 DESIGN_SCHEMA = {"type":"object","properties":{
-    "family":{"type":"string","enum":["cabover_competition","unclassified"]},
+    "family":{"type":"string"}, "skin_template":{"enum":["faceted_cab"]},
+    "width_priors":{"type":"array","items":{"type":"object","additionalProperties":False,
+        "properties":{"metric":{"enum":["track_to_base","width_to_base","width_to_length"]},"ratio":{"type":"number"},
+        "tolerance":{"type":"number"},"label":{"type":"string"},"source":{"type":"string"}},
+        "required":["metric","ratio","tolerance","label","source"]}},
     "cab":{"type":"string"},"direction":{"enum":["left","right"]},
     "fit_regions":{"type":"array","maxItems":8,"items":{"type":"object","properties":{
         "id":{"type":"string"},"box":{"type":"array","items":{"type":"number"},"minItems":4,"maxItems":4}},
@@ -46,11 +53,17 @@ FIELDS = {
     "coord_space": {"type": "string", "enum": ["permille"]},
     "reference_wheel": {"type": "string"}, "interpretation": {"type": "string"},
     "unknowns": {"type": "array", "items": {"type": "string"}},
-    "parts": {"type": "array", "minItems": 0, "maxItems": 128,
-              "items": {"type": "object", "properties": {**PART_FIELDS, "sections": SECTION_SCHEMA, "hub_recess":{"type":"number","minimum":.05,"maximum":.8}}, "required": list(PART_FIELDS),
+    "parts": {"type": "array", "minItems": 0, "maxItems": 65535,
+              "items": {"type": "object", "properties": {**PART_FIELDS, "feature":{"enum":["bonded_glass_strip"]},"wheel_spec": wheel_schema(), "sections": SECTION_SCHEMA, "construction": {
+                  "type":"object","properties":{"form":{"enum":["closed_shell","perimeter_band"]},"wall_d":{"type":"number","exclusiveMinimum":0,"maximum":.12}},
+                  "required":["form","wall_d"],"additionalProperties":False}, "hub_recess":{"type":"number","minimum":.05,"maximum":.8}}, "required": list(PART_FIELDS),
                         "additionalProperties": False}},
 }
-SCHEMA = {"type": "object", "properties": {**FIELDS,"design":DESIGN_SCHEMA}, "required": list(FIELDS), "additionalProperties": False}
+MATERIAL_SCHEMA = {"type":"array","items":{"type":"object","additionalProperties":False,"properties":{
+    "id":{"type":"string"},"base":{"enum":list(MATERIALS)},"color":{"type":"string","pattern":"^#[0-9A-Fa-f]{6}$"},
+    "metallic":{"type":"number","minimum":0,"maximum":1},"roughness":{"type":"number","minimum":0,"maximum":1}},
+    "required":["id","base","color"]}}
+SCHEMA = {"type": "object", "properties": {**FIELDS,"materials":MATERIAL_SCHEMA,"design":DESIGN_SCHEMA,"interfaces":INTERFACES_SCHEMA}, "required": list(FIELDS), "additionalProperties": False}
 PROMPT = """Inspect this single sketch of a wheeled vehicle in approximate side elevation.
 Return a component assembly recipe. Give both x and y in 0..1000 relative to width and height,
 with origin at the top left. Trace the large visible volumes first, then their details. Keep
@@ -74,19 +87,34 @@ radius, typically 0.01..0.03. grille: exactly two opposite box corners, at the i
 decal: exactly two opposite corners of a small mark on a near-side, flat panel. Parent is the
 receiving panel. Use ink or red. Never transcribe illegible lettering, never use a whole
 vehicle image as a decal. size=0 for wheels, grilles and decals. Set evidence=seen for visible
-outlines or marks and assumed for entirely inferred supports. Optionally add design: identify cabover_competition only with
-visible cab-over architecture and sporting stance. Cite side cues in design.evidence and give the id
-of the main painted cab side in cab. For a known front, provide front role ids nose, bumper, blade,
-glass, accent, crease, vent when matching geometry exists. Nose should be two thin side skins with
-mirror=true, separated by room for a frontal fascia. The glass is an actual full-width windscreen.
-If the side shows a housing vent and a maintenance loop, service_surfaces may bind their IDs
-to actual rear and roof shell hosts. Optionally supply fit_regions as registered xyxy boxes
+outlines or marks and assumed for entirely inferred supports. Identify the vehicle family in your
+own words. Material IDs may use a built-in finish or a recipe material with a base class and RGB.
+Use feature=bonded_glass_strip only for an observed strip bonded directly to a glass pane.
+Use wheel_spec for a visible or explicitly hypothesized mount, stud count, brake, rim openings or
+tread. A bolted_cartridge requires an independent bolt_count and a reason. Never deduce mechanical
+features from paint. Omit hidden features without evidence; missing brakes and mounts remain unspecified.
+Use width_priors only for justified body width/base, track/base or width/length proportions with
+a tolerance and a named source. Otherwise estimate depth per part. The optional faceted_cab skin
+is a particular editable construction template requiring explicit motif donors for all front
+roles; omit it unless the silhouette and design genuinely support that construction.
+Optionally supply fit_regions as registered xyxy boxes
 and edge_runs as monotone subsequences of existing shell vertex indices. axis is the coordinate
 to adjust; solid_before means the occupied shape is on the smaller-coordinate side of an exposed
 silhouette edge. Use radius_d about .03 to .06. A recessed hub can include hub_recess, a fraction
 of the near tyre width inward from its outer surface. Keep functional unseen details tentative. Supply a near-profile off-axis camera only with evidence
 of depth-dependent overlap. Otherwise default to orthographic. scope: profile-view wheeled
-vehicles only. If unsuitable, return an empty parts list rather than manufacturing a vehicle."""
+vehicles only. Add interfaces for geometrically adjacent parts whose function justifies contact,
+clearance or engagement. State the visible cue or functional reason and distinguish seen from inferred.
+Use glazing for a fixed side pane and its gasket, carrier for the surrounding cab structure;
+louver for an actual vent and its host; wheel_clearance for an evidenced tyre arch or an inferred
+stationary shroud. Seat is surface contact; clearance must remain open; engagement is an intentional
+insertion. For an inferred socket or mating panel joint use fitted_seat (preserve part, pocket host);
+For a hollow casing use construction.form=closed_shell; for a perimeter band use perimeter_band,
+with wall_d in wheel diameters. Solid blocks should represent bulk material or a deliberately unresolved volume.
+Use tube_port with end=start/end/both only for a supported endpoint, surface_mark for a painted
+film, surface_mount for a proud attached detail, edging for a strip along an edge, and recess_insert for a registered shallow inset. Include max_move_d when a seat correction is bounded.
+Overlap in projection alone never establishes interpenetration or a joint. Ranges min_d and
+max_d are in reference wheel diameters; omit unknown limits. If unsuitable, return an empty parts list rather than manufacturing a vehicle."""
 
 
 def points_px(part, recipe, width, height):
@@ -114,8 +142,20 @@ def check(recipe, width, height):
     if recipe["coord_space"] == "pixels":
         require(recipe.get("image_size") == [width, height], "Pixel recipe does not match input resolution")
     parts = recipe.get("parts")
-    require(isinstance(parts, list) and 2 <= len(parts) <= 128,
-            "Expected a near-profile vehicle with at least two parts")
+    require(isinstance(parts, list) and 2 <= len(parts) <= 65535,
+            "Expected 2 to 65535 parts (16-bit part identifiers)")
+    numeric = lambda n: type(n) in (int,float) and math.isfinite(n)
+    materials=set(MATERIALS)
+    finishes=recipe.get("materials",[])
+    require(isinstance(finishes,list),"materials must be a list")
+    for item in finishes:
+        require(isinstance(item,dict) and isinstance(item.get("id"),str) and
+                re.fullmatch(r"[a-z][a-z0-9_]{0,39}",item["id"]) and item["id"] not in materials and
+                item.get("base") in MATERIALS and isinstance(item.get("color"),str) and
+                re.fullmatch(r"#[a-fA-F0-9]{6}",item["color"]),"Invalid or duplicate material")
+        require(all(numeric(item[k]) and 0<=item[k]<=1 for k in ("metallic","roughness") if k in item),
+                "Invalid material response")
+        materials.add(item["id"])
     by_id = {}
     for part in parts:
         require(isinstance(part, dict) and not set(PART_FIELDS) - part.keys(), "Part fields missing")
@@ -123,11 +163,10 @@ def check(recipe, width, height):
         require(isinstance(key, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,63}", key) and key not in by_id,
                 "Invalid or duplicate part id: " + str(key))
         by_id[key] = part
-        require(kind in KINDS and part["material"] in MATERIALS and part["evidence"] in ("seen", "assumed"),
+        require(kind in KINDS and part["material"] in materials and part["evidence"] in ("seen", "assumed"),
                 key + ": unknown kind, material or evidence")
         require(isinstance(part["mirror"], bool) and isinstance(part["parent"], str) and isinstance(part["label"], str),
                 key + ": invalid part attributes")
-        numeric = lambda n: type(n) in (int, float) and math.isfinite(n)
         require(numeric(part["size"]) and 0 <= part["size"] <= 0.3, key + ": invalid radius")
         if kind == "tube":
             require(part["size"] > 0, key + ": zero tube radius")
@@ -151,6 +190,12 @@ def check(recipe, width, height):
         elif kind == "shell":
             area2 = sum(a[0]*b[1] - b[0]*a[1] for a,b in zip(xy,xy[1:]+xy[:1]))
             require(len(xy) >= 3 and abs(area2) >= 2, key + ": profile has no area")
+        if "wheel_spec" in part:
+            resolve_wheel(part,materials)
+        if "construction" in part:
+            c=part["construction"]
+            require(kind=="shell" and isinstance(c,dict) and c.get("form") in ("closed_shell","perimeter_band") and
+                    numeric(c.get("wall_d")) and 0<c["wall_d"]<=.12,key+": invalid shell construction")
         if "sections" in part:
             cuts=part["sections"]
             require(kind=="shell" and isinstance(cuts,list) and 2<=len(cuts)<=12
@@ -163,6 +208,11 @@ def check(recipe, width, height):
             "reference_wheel must identify a visible wheel")
     for key, part in by_id.items():
         parent = part["parent"]
+        if "feature" in part:
+            base={m["id"]:m["base"] for m in finishes}
+            host_mat=by_id.get(parent,{}).get("material")
+            require(part["feature"]=="bonded_glass_strip" and part["kind"]=="tube" and
+                    base.get(host_mat,host_mat)=="glass","A bonded glass strip needs a glass parent")
         if part["kind"] == "decal":
             require(parent in by_id and by_id[parent]["kind"] == "shell", key + ": decal needs a shell parent")
         seen = {key}
@@ -175,9 +225,18 @@ def check(recipe, width, height):
     require(isinstance(design,dict),"design must be an object")
     if design:
         require(design.get("direction") in ("left","right"),"Missing or invalid vehicle direction")
-        if design.get("family")=="cabover_competition":
-            require(design.get("cab") in by_id and by_id[design["cab"]]["kind"]=="shell",
-                    "A cab-over width prior needs a valid cab shell")
+        require(isinstance(design.get("family",""),str),"family is a descriptive label")
+        require(design.get("skin_template") in (None,"faceted_cab"),"Unknown skin template")
+        if design.get("skin_template"):
+            require("front" in design,"The faceted cab template needs explicit front roles")
+        priors=design.get("width_priors",[])
+        require(isinstance(priors,list),"width_priors must be a list")
+        for v in priors:
+            require(isinstance(v,dict) and v.get("metric") in ("track_to_base","width_to_base","width_to_length")
+                    and numeric(v.get("ratio")) and v["ratio"]>0 and numeric(v.get("tolerance")) and v["tolerance"]>0
+                    and all(isinstance(v.get(k),str) and v[k].strip() for k in ("label","source")),"Invalid width prior")
+        if "cab" in design:
+            require(design["cab"] in by_id and by_id[design["cab"]]["kind"]=="shell","Unknown width reference shell")
         if "camera" in design:
             cam=design["camera"]
             require(isinstance(cam,dict) and numeric(cam.get("distance_d")) and 3<=cam["distance_d"]<=40
@@ -203,6 +262,9 @@ def check(recipe, width, height):
             box=region.get("box",[])
             require(len(box)==4 and all(numeric(n) for n in box) and box[0]<box[2] and box[1]<box[3],
                     "Invalid local scoring region")
+    for relation in relations(recipe):
+        if "surround_material" in relation:
+            require(relation["kind"]=="glazing" and relation["surround_material"] in materials,"Invalid glazing surround finish")
     for p in parts:
         if "hub_recess" in p:
             require(p["kind"]=="wheel" and numeric(p["hub_recess"]) and .05<=p["hub_recess"]<=.8,

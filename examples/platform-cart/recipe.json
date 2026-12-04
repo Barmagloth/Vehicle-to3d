@@ -1,0 +1,619 @@
+{
+  "coord_space": "pixels",
+  "image_size": [
+    960,
+    520
+  ],
+  "reference_wheel": "load_rollers",
+  "interpretation": "Unpowered three-wheel platform trolley, drawn in side elevation.",
+  "unknowns": [
+    "The guide wheel mounting and braking arrangement cannot be read from this side view."
+  ],
+  "materials": [
+    {
+      "id": "harbor",
+      "base": "steel",
+      "color": "#27898D",
+      "metallic": 0.22,
+      "roughness": 0.38
+    },
+    {
+      "id": "gold_enamel",
+      "base": "alloy",
+      "color": "#ECAC42",
+      "metallic": 0.32
+    }
+  ],
+  "design": {
+    "family": "platform_cart",
+    "direction": "right",
+    "evidence": [
+      "Low cargo deck and rear push handle."
+    ]
+  },
+  "parts": [
+    {
+      "id": "cargo_deck",
+      "label": "Pressed load platform",
+      "kind": "shell",
+      "points": [
+        [
+          130,
+          276
+        ],
+        [
+          151,
+          268
+        ],
+        [
+          774,
+          268
+        ],
+        [
+          795,
+          280
+        ],
+        [
+          790,
+          304
+        ],
+        [
+          765,
+          312
+        ],
+        [
+          152,
+          312
+        ],
+        [
+          130,
+          302
+        ]
+      ],
+      "depth": [
+        -0.58,
+        0.58
+      ],
+      "material": "harbor",
+      "size": 0.018,
+      "mirror": false,
+      "parent": "",
+      "evidence": "seen"
+    },
+    {
+      "id": "rub_strip",
+      "label": "Perimeter rubbing strip at each side",
+      "kind": "shell",
+      "points": [
+        [
+          142,
+          281
+        ],
+        [
+          157,
+          278
+        ],
+        [
+          770,
+          278
+        ],
+        [
+          787,
+          282
+        ],
+        [
+          785,
+          292
+        ],
+        [
+          767,
+          294
+        ],
+        [
+          154,
+          294
+        ],
+        [
+          142,
+          290
+        ]
+      ],
+      "depth": [
+        -0.605,
+        -0.58
+      ],
+      "material": "rubber",
+      "size": 0.006,
+      "mirror": true,
+      "parent": "cargo_deck",
+      "evidence": "seen"
+    },
+    {
+      "id": "stanchion",
+      "label": "Two rear brackets bolted to the underside",
+      "kind": "shell",
+      "points": [
+        [
+          216,
+          312
+        ],
+        [
+          272,
+          312
+        ],
+        [
+          279,
+          372
+        ],
+        [
+          265,
+          386
+        ],
+        [
+          230,
+          386
+        ],
+        [
+          216,
+          371
+        ]
+      ],
+      "depth": [
+        -0.49,
+        -0.4
+      ],
+      "material": "bluegray",
+      "size": 0.01,
+      "mirror": true,
+      "parent": "cargo_deck",
+      "evidence": "seen"
+    },
+    {
+      "id": "load_rollers",
+      "label": "Mirrored load wheels with five visible fasteners",
+      "kind": "wheel",
+      "points": [
+        [
+          248,
+          375
+        ],
+        [
+          248,
+          311
+        ],
+        [
+          248,
+          439
+        ]
+      ],
+      "depth": [
+        -0.85,
+        -0.56
+      ],
+      "material": "gold_enamel",
+      "size": 0,
+      "mirror": true,
+      "parent": "cargo_deck",
+      "evidence": "seen",
+      "wheel_spec": {
+        "mount": "bolted_cartridge",
+        "bolt_count": 5,
+        "openings": 5,
+        "opening_fraction": 0.38,
+        "tyre": "smooth",
+        "brake": "unspecified",
+        "basis": "assumed",
+        "reason": "Five fasteners and five openings are drawn. A bolted bearing cartridge is a construction hypothesis."
+      }
+    },
+    {
+      "id": "swivel_crown",
+      "label": "Front caster top plate",
+      "kind": "shell",
+      "points": [
+        [
+          692,
+          312
+        ],
+        [
+          752,
+          312
+        ],
+        [
+          748,
+          330
+        ],
+        [
+          699,
+          330
+        ]
+      ],
+      "depth": [
+        -0.22,
+        0.22
+      ],
+      "material": "steel",
+      "size": 0.009,
+      "mirror": false,
+      "parent": "cargo_deck",
+      "evidence": "seen"
+    },
+    {
+      "id": "caster_fork",
+      "label": "Two stamped caster cheeks",
+      "kind": "shell",
+      "points": [
+        [
+          699,
+          328
+        ],
+        [
+          737,
+          328
+        ],
+        [
+          757,
+          383
+        ],
+        [
+          752,
+          403
+        ],
+        [
+          730,
+          406
+        ],
+        [
+          722,
+          395
+        ]
+      ],
+      "depth": [
+        -0.165,
+        -0.117
+      ],
+      "material": "harbor",
+      "size": 0.008,
+      "mirror": true,
+      "parent": "swivel_crown",
+      "evidence": "seen"
+    },
+    {
+      "id": "guide_roller",
+      "label": "Single centreline guide wheel, hidden mount unspecified",
+      "kind": "wheel",
+      "points": [
+        [
+          738,
+          396
+        ],
+        [
+          738,
+          353
+        ],
+        [
+          738,
+          439
+        ]
+      ],
+      "depth": [
+        -0.113,
+        0.113
+      ],
+      "material": "gold_enamel",
+      "size": 0,
+      "mirror": false,
+      "parent": "swivel_crown",
+      "evidence": "seen"
+    },
+    {
+      "id": "handle_socket",
+      "label": "Pair of push-handle feet",
+      "kind": "shell",
+      "points": [
+        [
+          149,
+          243
+        ],
+        [
+          175,
+          243
+        ],
+        [
+          186,
+          271
+        ],
+        [
+          156,
+          273
+        ]
+      ],
+      "depth": [
+        -0.53,
+        -0.42
+      ],
+      "material": "bluegray",
+      "size": 0.005,
+      "mirror": true,
+      "parent": "cargo_deck",
+      "evidence": "seen"
+    },
+    {
+      "id": "push_stays",
+      "label": "Paired tubular handle uprights",
+      "kind": "tube",
+      "points": [
+        [
+          163,
+          251
+        ],
+        [
+          154,
+          202
+        ],
+        [
+          126,
+          138
+        ],
+        [
+          123,
+          106
+        ],
+        [
+          133,
+          87
+        ],
+        [
+          152,
+          84
+        ]
+      ],
+      "depth": [
+        -0.465,
+        -0.465
+      ],
+      "material": "alloy",
+      "size": 0.029,
+      "mirror": true,
+      "parent": "handle_socket",
+      "evidence": "seen"
+    },
+    {
+      "id": "push_bar",
+      "label": "Cross-vehicle cylindrical hand grip",
+      "kind": "shell",
+      "points": [
+        [
+          158.0,
+          84.0
+        ],
+        [
+          157.796,
+          85.553
+        ],
+        [
+          157.196,
+          87.0
+        ],
+        [
+          156.243,
+          88.243
+        ],
+        [
+          155.0,
+          89.196
+        ],
+        [
+          153.553,
+          89.796
+        ],
+        [
+          152.0,
+          90.0
+        ],
+        [
+          150.447,
+          89.796
+        ],
+        [
+          149.0,
+          89.196
+        ],
+        [
+          147.757,
+          88.243
+        ],
+        [
+          146.804,
+          87.0
+        ],
+        [
+          146.204,
+          85.553
+        ],
+        [
+          146.0,
+          84.0
+        ],
+        [
+          146.204,
+          82.447
+        ],
+        [
+          146.804,
+          81.0
+        ],
+        [
+          147.757,
+          79.757
+        ],
+        [
+          149.0,
+          78.804
+        ],
+        [
+          150.447,
+          78.204
+        ],
+        [
+          152.0,
+          78.0
+        ],
+        [
+          153.553,
+          78.204
+        ],
+        [
+          155.0,
+          78.804
+        ],
+        [
+          156.243,
+          79.757
+        ],
+        [
+          157.196,
+          81.0
+        ],
+        [
+          157.796,
+          82.447
+        ]
+      ],
+      "depth": [
+        -0.51,
+        0.51
+      ],
+      "material": "rubber",
+      "size": 0.001,
+      "mirror": false,
+      "parent": "push_stays",
+      "evidence": "seen"
+    },
+    {
+      "id": "corner_guard",
+      "label": "Removable buffer below the leading edge",
+      "kind": "shell",
+      "points": [
+        [
+          773,
+          273
+        ],
+        [
+          790,
+          274
+        ],
+        [
+          802,
+          281
+        ],
+        [
+          801,
+          300
+        ],
+        [
+          788,
+          308
+        ],
+        [
+          776,
+          307
+        ],
+        [
+          790,
+          295
+        ],
+        [
+          791,
+          281
+        ]
+      ],
+      "depth": [
+        -0.6,
+        0.6
+      ],
+      "material": "rubber",
+      "size": 0.006,
+      "mirror": false,
+      "parent": "cargo_deck",
+      "evidence": "seen"
+    }
+  ],
+  "interfaces": [
+    {
+      "kind": "seat",
+      "part": "rub_strip",
+      "host": "cargo_deck",
+      "basis": "both",
+      "reason": "The sides of the edge strip rest on the rolled deck."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "stanchion",
+      "host": "cargo_deck",
+      "basis": "both",
+      "reason": "The bracket flanges meet the deck underside."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "load_rollers",
+      "host": "stanchion",
+      "basis": "both",
+      "reason": "The rear axle passes through the two support brackets."
+    },
+    {
+      "kind": "seat",
+      "part": "swivel_crown",
+      "host": "cargo_deck",
+      "basis": "both",
+      "reason": "The caster top plate touches the deck underside."
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "caster_fork",
+      "host": "swivel_crown",
+      "basis": "both",
+      "reason": "The two fork cheeks are seated against the top plate."
+    },
+    {
+      "kind": "wheel_clearance",
+      "part": "guide_roller",
+      "host": "caster_fork",
+      "basis": "both",
+      "reason": "The wheel rotates between the cheeks.",
+      "min_d": 0.002
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "handle_socket",
+      "host": "cargo_deck",
+      "basis": "both",
+      "reason": "Handle sockets seat on the rear corner of the deck."
+    },
+    {
+      "kind": "tube_port",
+      "part": "push_stays",
+      "host": "handle_socket",
+      "basis": "both",
+      "reason": "Both uprights terminate in sockets.",
+      "end": "start",
+      "max_move_d": 0.12
+    },
+    {
+      "kind": "tube_port",
+      "part": "push_stays",
+      "host": "push_bar",
+      "basis": "both",
+      "reason": "The grip runs between the tips of the two uprights.",
+      "end": "end",
+      "max_move_d": 0.1
+    },
+    {
+      "kind": "fitted_seat",
+      "part": "corner_guard",
+      "host": "cargo_deck",
+      "basis": "both",
+      "reason": "The detachable front buffer fits around the leading edge."
+    }
+  ]
+}
